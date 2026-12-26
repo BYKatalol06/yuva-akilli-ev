@@ -30,6 +30,7 @@ npm run dev        # http://localhost:4820, dosya değişince yeniden kurar
 npm run build      # siteyi public/ klasörüne kurar
 npm run check      # taşma, dokunma alanı, başlık sırası, bağlantı, menü ve dil denetimi
 npm run check:app  # uygulama ve Oda tasarla: hata, taşma, çevrilmemiş metin
+npm run check:a11y  # yazı kontrastı ve etiketler (açık ve koyu tema)
 ```
 
 Denetimler için `npm run dev` açık olmalı ve bilgisayarda Chrome bulunmalıdır.

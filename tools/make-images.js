@@ -8,8 +8,11 @@ const CROPS = [
   ['hero-evening-m', 'ev-aksam.jpg', 342, 272, 42, 60, [2, 3]],
   ['hero-movie', 'salon-kopek.jpg', 690, 568, 50, 45, [1, 2]],
   ['family', 'aile.jpg', 588, 520, 62, 50, [1, 2]],
-  ['panel-web', 'panel-web.png', 792, 520, 50, 0, [1, 1.8]],
-  ['panel-phone', 'uygulama-koyu.png', 192, 406, 0, 0, [1, 2]],
+  // Uygulamanın kendi ekranları; önce: node tools/make-panel.js
+  ['panel-web', 'panel-web-tr.png', 792, 520, 50, 0, [1, 1.8]],
+  ['panel-phone', 'panel-phone-tr.png', 192, 406, 0, 0, [1, 2]],
+  ['panel-web-en', 'panel-web-en.png', 792, 520, 50, 0, [1, 1.8]],
+  ['panel-phone-en', 'panel-phone-en.png', 192, 406, 0, 0, [1, 2]],
   ['lamp', 'lamba.jpg', 690, 560, 58, 60, [1, 2]],
   ['lamp-m', 'lamba.jpg', 390, 292, 60, 60, [2, 3]],
   ['lamp-table', 'lamba-masa.jpg', 440, 298, 50, 50, [1, 2.8]],

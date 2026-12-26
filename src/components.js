@@ -1,11 +1,11 @@
 // Tekrar eden parçalar burada bir kez yazılır, bütün sayfalar buradan kullanır.
 // c: sayfanın dili ve adresleri. c.t('Türkçe', 'English') doğru metni, c.to('home') doğru adresi verir.
-const icons = require('./icons.js'), { solutions } = require('./site.js'), screens = require('./screens.js');
+const icons = require('./icons.js'), { solutions } = require('./site.js'), screens = require('./screens.js'), robot = require('./logo.js');
 
 const icon = (name, cls = '') => `<svg class="icon${cls && ' ' + cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
 const button = (label, href, kind = '') => `<a class="btn${kind && ' ' + kind}" href="${href}">${label}</a>`;
 const tile = (name, tone) => `<span class="tile tone-${tone}">${icon(name)}</span>`;
-const logo = c => `<a class="logo" href="${c.to('home')}"><span class="logo-mark">${icon('home')}</span>Yuva</a>`;
+const logo = c => `<a class="logo" href="${c.to('home')}"><span class="logo-mark">${robot}</span>Yuva</a>`;
 
 // Cihaz kartı: anahtar çalışır, durum yazısı da onunla değişir
 const device = (c, { icon: i, tone, name, on, off, cls = '', dims }) => `<div class="card device ${cls}">${tile(i, tone)}<div class="device-text"><div class="device-name">${c.t(...name)}</div><div class="device-state" data-on="${c.t(...on)}" data-off="${c.t(...off)}">${c.t(...on)}</div></div><button class="switch" type="button" role="switch" aria-checked="true" aria-label="${c.t(...name)}"${dims ? ' data-dims' : ''}></button></div>`;

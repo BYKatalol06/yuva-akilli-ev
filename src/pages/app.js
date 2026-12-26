@@ -1,9 +1,11 @@
 // Yuva uygulaması (kontrol paneli) ve Oda tasarla. İkisi de kendi üst çubuğunu kullanır.
-const { icon } = require('../components.js'), { byKey } = require('../guides.js');
+const robot = require('../logo.js'), { byKey } = require('../guides.js');
 
 const RELATED = { panel: 'arayuz', odalar: 'nasil-calisir', oda: 'nasil-calisir', otomasyon: 'otomasyon', 'otomasyon-duzenle': 'otomasyon', enerji: 'enerji', klima: 'enerji', guvenlik: 'guvenlik', kamera: 'guvenlik', ayarlar: 'guvenlik', etkinlik: 'otomasyon', 'acil-durum': 'acil-durum', baglanti: 'acil-durum', isik: 'kiraci', 'cihaz-ekle': 'protokoller', bildirimler: 'aile', giris: 'guvenlik', kurulum: 'baslangic', 'bos-ev': 'home-assistant' };
-const views = t => `<div class="switch" role="group" aria-label="${t('Görünüm', 'View')}"><button type="button" data-view="web">${t('Bilgisayar', 'Desktop')}</button><button type="button" data-view="mobil">${t('Telefon', 'Phone')}</button></div>`;
-const bar = (c, middle, view) => `<header class="bar"><a class="brand" href="${c.to('home')}" aria-label="${c.t('Yuva ana sayfa', 'Yuva home page')}"><span>${icon('home')}</span>Yuva</a>${middle}<a class="lang" href="${c.other}" hreflang="${c.t('en', 'tr')}" lang="${c.t('en', 'tr')}" aria-label="${c.t('EN, English version', 'TR, Türkçe sürüm')}">${c.t('EN', 'TR')}</a>${view}</header>`;
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// Telefonda yazıların yerini simgeler alır, ekran seçme kutusuna yer kalır
+const views = t => `<div class="switch" role="group" aria-label="${t('Görünüm', 'View')}"><button type="button" data-view="web" title="${t('Bilgisayar', 'Desktop')}">${ic('M3 5h18v11H3zM9 20h6M12 16v4')}<span>${t('Bilgisayar', 'Desktop')}</span></button><button type="button" data-view="mobil" title="${t('Telefon', 'Phone')}">${ic('M7 3h10v18H7zM11 18h2')}<span>${t('Telefon', 'Phone')}</span></button></div>`;
+const bar = (c, middle, view) => `<header class="bar"><a class="brand" href="${c.to('home')}" aria-label="${c.t('Yuva ana sayfa', 'Yuva home page')}"><span>${robot}</span>Yuva</a>${middle}<a class="lang" href="${c.other}" hreflang="${c.t('en', 'tr')}" lang="${c.t('en', 'tr')}" aria-label="${c.t('EN, English version', 'TR, Türkçe sürüm')}">${c.t('EN', 'TR')}</a>${view}</header>`;
 const needsScript = c => `<noscript><p>${c.t('Bu sayfa için tarayıcınızda JavaScript açık olmalı.', 'This page needs JavaScript to be turned on in your browser.')}</p></noscript>`;
 
 const app = {
@@ -19,7 +21,6 @@ ${needsScript(c)}
   }
 };
 
-const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const tool = (act, name, d, cls = '', more = '') => `<button type="button" class="od-b icon late${cls}" data-act="${act}" aria-label="${name}" title="${name}"${more}>${ic(d)}</button>`;
 const planner = {
   id: 'planner', tool: true, translate: true, css: 'app/oda/oda.css', attrs: 'class="design" data-view="web"',

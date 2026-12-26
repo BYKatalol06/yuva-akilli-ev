@@ -7,6 +7,7 @@
 :root{
   /* Renk paleti */
   --blue:#2350d8;        /* Ana mavi: butonlar, bağlantılar */
+  --logo-light:#ffc08f;  /* Logodaki robotun ışığı */
   --blue-dark:#1b3fb0;   /* Koyu mavi: hover */
   --blue-light:#e8eeff;  /* Açık mavi: zemin vurgusu */
   --blue-on-dark:#8fb0ff;/* Koyu zeminde mavi */

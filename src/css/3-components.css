@@ -15,7 +15,7 @@
 /* Logo */
 .logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:600 1.5rem/1.25 var(--display)}
 .logo-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--blue);color:var(--white)}
-.logo-mark .icon{width:22px;height:22px}
+.logo-mark .robot{width:29px;height:29px}
 
 /* Renkli ikon karesi */
 .tile{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--tile-bg);color:var(--tile-ink)}
