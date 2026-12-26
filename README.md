@@ -6,6 +6,14 @@ Yuva bir öğrenci tasarım projesidir, gerçek bir marka veya ürün değildir.
 
 **Canlı adres:** yayına alınınca eklenecek
 
+## Neler var
+
+- **Mağaza:** ürün listesi (süzme), yedi ürün sayfası, tarayıcıda duran sepet
+- **Çözümler, Destek, İletişim** (doğrulamalı form), Hakkımızda, Gizlilik, Çerezler, 404
+- **Rehber:** kaynaklı 12 yazı ve 39 terimlik sözlük. Her yazının yanında konuyla ilgili çalışan bir uygulama ekranı durur
+- **Yuva uygulaması:** örnek bir evi yöneten 19 ekran, bilgisayar ve telefon görünümü
+- **Oda tasarla:** odayı 2D çizip 3D gezme aracı
+
 ## Teknolojiler
 
 - HTML, CSS ve JavaScript. Hazır tema, framework ya da paket kullanılmadı.
@@ -18,10 +26,13 @@ Yuva bir öğrenci tasarım projesidir, gerçek bir marka veya ürün değildir.
 Node.js 22 veya üstü yeterli, paket kurmak gerekmez.
 
 ```bash
-npm run dev      # http://localhost:4820, dosya değişince yeniden kurar
-npm run build    # siteyi public/ klasörüne kurar
-npm run check    # taşma, dokunma alanı, başlık sırası, menü ve dil denetimi (dev açıkken, Chrome gerekir)
+npm run dev        # http://localhost:4820, dosya değişince yeniden kurar
+npm run build      # siteyi public/ klasörüne kurar
+npm run check      # taşma, dokunma alanı, başlık sırası, bağlantı, menü ve dil denetimi
+npm run check:app  # uygulama ve Oda tasarla: hata, taşma, çevrilmemiş metin
 ```
+
+Denetimler için `npm run dev` açık olmalı ve bilgisayarda Chrome bulunmalıdır.
 
 ## Klasörler
 
@@ -30,6 +41,12 @@ npm run check    # taşma, dokunma alanı, başlık sırası, menü ve dil denet
 | `src/css/1-tokens.css` | Stil rehberi: renk, yazı, boşluk ve köşe değerleri |
 | `src/components.js` | Bir kez yazılıp her sayfada kullanılan parçalar: menü, sayfa altı, buton, kart |
 | `src/pages/` | Sayfalar. Her metnin Türkçesi ve İngilizcesi yan yana durur |
+| `src/guides/` | 12 yazı ve sözlük, `tr` ve `en` klasörlerinde |
+| `src/app/` | Uygulama ve Oda tasarla. Ekranlar Türkçe yazılır, `en.js` sözlüğü ile `dil.js` İngilizceye çevirir |
 | `src/site.js` | Sayfa adresleri ve ortak veriler |
 | `design/` | Tasarımdaki yazı tipleri ve fotoğraflar |
 | `tools/` | Yazı tipi ve görsel küçültme, deneme sunucusu, denetim |
+
+## Görsel kaynakları
+
+Yazılardaki fotoğraflar Wikimedia Commons'tan alındı. Adları, çekenleri ve lisansları `design/photo-credits.json` dosyasında ve sitedeki Hakkımızda sayfasında. Oda tasarla'daki yüzey ve eşya modelleri Poly Haven'dan (CC0).
