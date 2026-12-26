@@ -1,20 +1,9 @@
 // Rehber yazılar, yazı sayfaları ve sözlük
 const fs = require('fs'), path = require('path');
-const { icon, button, picture, crumbs } = require('../components.js'), { guides, byKey } = require('../guides.js');
+const { icon, button, picture, crumbs, guideCard, factList } = require('../components.js'), { guides, byKey, facts } = require('../guides.js');
 const glossary = ['tr', 'en'].map(lang => JSON.parse(fs.readFileSync(path.join(__dirname, `../guides/glossary-${lang}.json`), 'utf8')).sort((a, b) => a[0].localeCompare(b[0], lang)));
 const LIVE = ['app/dil.js', 'app/calistirici.js', 'app/ev.js', 'app/yazi.js'];
 
-const card = (c, g, lead) => { const x = c.t(...g.text), Tag = 'h3'; return `<a class="card guide-card${lead ? ' guide-lead' : ''}" href="${c.to('guide-' + g.key)}">${picture(c, g.photo, '', lead ? '(min-width:1024px) 588px, calc(100vw - 48px)' : '(min-width:1024px) 384px, (min-width:768px) 45vw, calc(100vw - 48px)', lead)}<div><${Tag}>${x.title}</${Tag}><p>${x.dek}</p><span class="small">${x.minutes} ${c.t('dakikalık okuma', 'min read')}</span></div></a>`; };
-const facts = [
-  ['nasil-calisir', 'İnternetsiz ne çalışır, önce onu sorun.', 'Kuralları evin içinde çalışan sistemler kesintide ayakta kalır.', 'Ask what works without the internet first.', 'Systems that run their rules inside the home keep going in an outage.'],
-  ['protokoller', 'Matter logosu, marka değiştirme özgürlüğüdür.', 'Aynı ampul Apple, Google, Amazon ve Samsung sistemlerine eklenebilir.', 'The Matter logo means freedom to switch brands.', 'The same bulb can join Apple, Google, Amazon and Samsung systems.'],
-  ['baslangic', 'Akıllı anahtar için duvarda nötr kablo gerekebilir.', 'Eski evlerde bulunmayabilir. Almadan önce elektrikçiye baktırın.', 'A smart switch may need a neutral wire.', 'Older homes may not have one. Ask an electrician before you buy.'],
-  ['guvenlik', 'Akıllı cihazların yeri misafir ağıdır.', 'Bilgisayarınız ve telefonunuz ana ağda kalsın.', 'Smart devices belong on the guest network.', 'Keep your computer and phone on the main one.'],
-  ['guvenlik', 'Kapı önü kamerasının kuralı var.', 'Komşunun içerisini göremez, ses kaydetmemeli, kayıt yapıldığı bildirilmeli.', 'Door cameras come with rules.', 'They must not see into a neighbour’s home or record sound, and people must be told they are being filmed.'],
-  ['acil-durum', 'Gaz kokusunda hiçbir düğmeye dokunmayın.', 'Pencereyi açın, vanayı kapatın, dışarı çıkıp 187’yi arayın.', 'If you smell gas, do not touch any switch.', 'Open a window, close the valve, go outside and call the gas emergency line (187 in Türkiye).'],
-  ['aile', 'Sensör pilleri küçük çocuk için tehlikelidir.', 'Yutulan düğme pil 2 saatte ağır yanık yapabilir. Beklemeden acile gidin.', 'Sensor batteries are dangerous for small children.', 'A swallowed button battery can cause severe burns within 2 hours. Go to the emergency room at once.'],
-  ['kiraci', 'Kiracıysanız izni yazılı alın.', 'Ampul, priz ve pilli sensör için duvara dokunmanız gerekmez.', 'If you rent, get permission in writing.', 'Bulbs, plugs and battery sensors need no work on the walls.']
-];
 const research = [
   ['otomasyon', 78, 78, '78', 'İstenen otomasyonların tek tetikleyici ve tek eylemle kurulabilen kısmı', '318 kişilik anket, Brown ve Carnegie Mellon, 2014', 'Wanted automations that need just one trigger and one action', 'Survey of 318 people, Brown and Carnegie Mellon, 2014'],
   ['enerji', 15, 15, '15', 'Öğrenen termostatla soğutmada ölçülen tasarruf', 'ABD evleri, üreticinin derlediği çalışmalar', 'Cooling savings measured with a learning thermostat', 'US homes, studies compiled by the manufacturer'],
@@ -31,8 +20,8 @@ const index = {
     const { t } = c, [first, ...rest] = guides;
     return `${crumbs(c, [t('Destek', 'Support'), c.to('support')], [t('Rehber yazılar', 'Guides')])}
 <section class="page-head wrap"><h1>${t('Evinizi akıllandırmadan önce okuyun', 'Read this before you make your home smart')}</h1><p class="lead">${t('Reklamsız, kaynaklı 12 kısa yazı. Kafanıza takılan bir kelime olursa', '12 short guides with sources and no adverts. If a word puzzles you, look it up in the')} <a class="inline-link" href="${c.to('glossary')}">${t('sözlüğe bakın', 'glossary')}</a>.</p></section>
-<section class="wrap guides-section" id="${t('yazilar', 'all')}"><h2 class="sr-only">${t('Bütün yazılar', 'All guides')}</h2><div class="guide-list">${card(c, first, true)}${rest.map(g => card(c, g)).join('')}</div></section>
-<section class="section white" id="${t('bilinmesi-gerekenler', 'facts')}"><div class="wrap grid facts"><h2>${t('Para harcamadan önce bilinmesi gerekenler', 'What to know before spending money')}</h2><ul>${facts.map(([k, a, b, x, y]) => `<li><a href="${c.to('guide-' + k)}"><h3>${t(a, x)}</h3><p>${t(b, y)}</p></a></li>`).join('')}</ul></div></section>
+<section class="wrap guides-section" id="${t('yazilar', 'all')}"><h2 class="sr-only">${t('Bütün yazılar', 'All guides')}</h2><div class="guide-list">${guideCard(c, first, true, true)}${rest.map(g => guideCard(c, g)).join('')}</div></section>
+<section class="section white" id="${t('bilinmesi-gerekenler', 'facts')}"><div class="wrap grid facts"><h2>${t('Para harcamadan önce bilinmesi gerekenler', 'What to know before spending money')}</h2>${factList(c, facts)}</div></section>
 <section class="section" id="${t('arastirmalar', 'research')}"><div class="wrap"><h2>${t('Araştırmalar ne ölçtü?', 'What did the research measure?')}</h2><div class="research">${research.map(([k, lo, hi, n, a, b, x, y]) => `<a href="${c.to('guide-' + k)}"><b>${percent(c, n)}</b><i style="--a:${lo};--b:${hi}"></i><span>${t(a, x)}<span class="small">${t(b, y)}</span></span></a>`).join('')}</div></div></section>`;
   }
 };

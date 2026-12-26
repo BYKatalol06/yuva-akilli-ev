@@ -25,6 +25,10 @@ const PICTURES = { lamp: [[690, 1380], 690, 560], 'lamp-m': [[780, 1170], 390, 2
 const picture = (c, name, alt, sizes, eager) => { const [widths, w, h] = PICTURES[name] || [[640, 1216], 640, 427]; return image(c, { src: { name, widths }, sizes, w, h, alt, eager }); };
 const sources = (c, name) => PICTURES[name][0].map(x => `${c.asset}img/${name}-${x}.webp ${x}w`).join(', ');
 
+// Rehber yazı kartı. lead: listenin başındaki geniş kart, eager: açılışta görünen görsel
+const guideCard = (c, g, lead, eager, phone = 'calc(100vw - 48px)') => { const x = c.t(...g.text); return `<a class="card guide-card${lead ? ' guide-lead' : ''}" href="${c.to('guide-' + g.key)}">${picture(c, g.photo, '', lead ? '(min-width:1024px) 400px, calc(100vw - 48px)' : '(min-width:1024px) 384px, (min-width:768px) 45vw, ' + phone, eager)}<div><h3>${x.title}</h3><p>${x.dek}</p><span class="small">${x.minutes} ${c.t('dakikalık okuma', 'min read')}</span></div></a>`; };
+const factList = (c, list) => `<ul>${list.map(([k, a, b, x, y]) => `<li><a href="${c.to('guide-' + k)}"><h3>${c.t(a, x)}</h3><p>${c.t(b, y)}</p></a></li>`).join('')}</ul>`;
+
 // Sayfa yolu: Ana Sayfa > Ürünler > Yuva Lamba
 const crumbs = (c, ...steps) => `<nav class="crumbs wrap" aria-label="${c.t('Sayfa yolu', 'Breadcrumb')}"><ol>${[[c.t('Ana Sayfa', 'Home'), c.to('home')], ...steps].map(([label, href]) => `<li>${href ? `<a href="${href}">${label}</a>${icon('right')}` : `<span aria-current="page">${label}</span>`}</li>`).join('')}</ol></nav>`;
 
@@ -71,4 +75,4 @@ const footer = c => {
   return `<footer class="site-footer dark"><div class="wrap"><div class="grid"><div class="footer-about">${logo(c)}<p>${c.t('Evinizdeki cihazları tek yerden, sade bir dille yönetin.', 'Manage the devices in your home from one place, in plain language.')}</p></div>${cols.map(([title, links]) => `<div class="footer-col"><h2>${title}</h2><ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></div>`).join('')}</div><p class="footer-note">${c.t('Yuva, bir öğrenci tasarım projesidir. Gerçek bir marka veya ürün değildir.', 'Yuva is a student design project. It is not a real brand or product.')}</p></div></footer>`;
 };
 
-module.exports = { icon, button, tile, logo, device, devices, image, picture, sources, crumbs, faq, cta, header, footer };
+module.exports = { icon, button, tile, logo, device, devices, image, picture, sources, crumbs, faq, cta, guideCard, factList, header, footer };

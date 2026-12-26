@@ -123,3 +123,15 @@
   .cta{grid-template-columns:repeat(12,minmax(0,1fr));padding:56px 0}
   .cta>div{grid-column:2/span 7}.cta>.btn{grid-column:9/-1;justify-self:center}
 }
+
+/* Yazılar ve kısa bilgiler. Telefonda sayfa uzamasın diye ilk karttan sonrakiler küçük görselle yan yana durur */
+.home-guides .row-head{align-items:end}
+.home-guides .row-head .lead,.facts-head .lead{margin-top:14px}
+.facts-head .text-link{margin-top:10px}
+@media (max-width:767px){
+  .home-guides .guide-card:not(.guide-lead){flex-direction:row}
+  .home-guides .guide-card:not(.guide-lead) img{flex:none;width:112px;height:auto;aspect-ratio:auto}
+  .home-guides .guide-card:not(.guide-lead)>div{gap:10px;padding:16px}
+  .home-guides .guide-card:not(.guide-lead) h3{font-size:1.125rem}
+  .home-guides .guide-card:not(.guide-lead) p{display:none}
+}

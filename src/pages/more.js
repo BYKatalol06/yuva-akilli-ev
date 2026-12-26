@@ -1,5 +1,5 @@
 // Çözümler, Destek ve sayfa altındaki kısa sayfalar
-const { icon, button, tile, picture, crumbs, faq, cta } = require('../components.js');
+const { icon, button, tile, picture, crumbs, faq, cta, guideCard } = require('../components.js');
 const { products, art, price } = require('../products.js'), { solutions } = require('../site.js'), { byKey } = require('../guides.js'), { questions } = require('../questions.js');
 
 const DETAILS = {
@@ -22,7 +22,6 @@ const DETAILS = {
 };
 const find = key => products.find(p => p.key === key);
 const mini = (c, p) => `<a class="card mini" href="${c.to('product-' + p.key)}"><span class="art-box tone-${p.tone}">${p.key === 'lamp' ? picture(c, 'lamp-card', '', '64px') : art(p.key)}</span><span><b>${c.t(...p.name)}</b><span class="small">${price(c, p.price)}</span></span>${icon('right')}</a>`;
-const guideCard = (c, g) => { const x = c.t(...g.text); return `<a class="card guide-card" href="${c.to('guide-' + g.key)}">${picture(c, g.photo, '', '(min-width:1024px) 384px, (min-width:768px) 45vw, calc(100vw - 48px)')}<div><h3>${x.title}</h3><p>${x.dek}</p><span class="small">${x.minutes} ${c.t('dakikalık okuma', 'min read')}</span></div></a>`; };
 
 const solutionsPage = {
   id: 'solutions',

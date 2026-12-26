@@ -74,7 +74,7 @@
 .facts h3{font:600 1.1875rem/1.42 var(--sans)}
 .facts a:hover h3{color:var(--blue)}
 .facts p{margin-top:4px;font-size:1rem;line-height:1.5625;color:var(--text)}
-@media (min-width:1024px){.facts h2{grid-column:span 4;position:sticky;top:calc(var(--header) + 32px);align-self:start}.facts ul{grid-column:6/-1}}
+@media (min-width:1024px){.facts>:first-child{grid-column:span 4;position:sticky;top:calc(var(--header) + 32px);align-self:start}.facts ul{grid-column:6/-1}}
 /* Ölçümler: koyu kısım alt sınır, açık kısım üst sınır */
 .research{margin-top:32px;border-top:1px solid var(--line)}
 .research a{display:grid;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
