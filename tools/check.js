@@ -79,6 +79,14 @@ const outline = () => [...document.body.querySelectorAll('*')].map(e => e.tagNam
     await mouse('mouseMoved', [30, 700]); await wait(400); ok(!await run(megaOpen), 'menü fare çıkınca kapanmıyor');
     await run("document.querySelector('[aria-controls=mega]').focus()"); await key('Enter', 13); ok(await run(megaOpen), 'menü Enter ile açılmıyor');
     await key('Tab', 9); await run('1'); await key('Escape', 27); ok(!await run(megaOpen), 'menü Esc ile kapanmıyor');
+    // Arayüzler menüsü: Çözümler'den geçince öteki kapanır, bütün bağlantılar var olan ekrana gider
+    const appsOpen = "!document.querySelector('#mega-apps').hidden";
+    await mouse('mouseMoved', await box('[aria-controls=mega]')); await wait(200); await mouse('mouseMoved', await box('[aria-controls=mega-apps]')); await wait(300);
+    ok(await run(appsOpen) && !await run(megaOpen), 'Arayüzler menüsü açılmıyor');
+    await mouse('mouseMoved', await box('#mega-apps .screens a')); await wait(350); ok(await run(appsOpen), 'Arayüzler menüsü fare içindeyken kapanıyor');
+    const slugs = fs.readFileSync(path.join(__dirname, '../src/app/panel.js'), 'utf8').match(/\['[a-z-]+', 'Mobile-/g).map(x => x.split("'")[1]), listed = await run("[...document.querySelectorAll('#mega-apps .screens a[href*=uygulama]')].map(a=>a.hash.slice(1))");
+    ok(listed.length === 28 && listed.every(h => slugs.includes(h.split('/')[1])), 'Arayüzler menüsünde olmayan ekran var');
+    await mouse('mouseMoved', [30, 700]); await wait(400); ok(!await run(appsOpen), 'Arayüzler menüsü fare çıkınca kapanmıyor');
     await run('scrollTo(0,0);document.activeElement.blur()'); await key('Tab', 9);
     ok(await run("getComputedStyle(document.activeElement).outlineStyle!=='none'"), 'odak halkası görünmüyor');
     // Slider ve cihaz anahtarı

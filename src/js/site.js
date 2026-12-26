@@ -42,17 +42,23 @@ $('.slides')?.addEventListener('pointerup', e => {
   startX = null;
 });
 
-// Çözümler açılır menüsü: fare üstüne gelince ya da tıklayınca
-const megaButton = $('[aria-controls=mega]'), mega = $('#mega');
-const setMega = open => { megaButton.setAttribute('aria-expanded', open); mega.hidden = !open; };
+// Açılır menüler (Çözümler, Arayüzler): fare üstüne gelince ya da tıklayınca. Aynı anda yalnızca biri açıktır.
+const hover = matchMedia('(hover:hover)'), megas = $$('.main-nav [aria-controls]').map(button => ({ button, panel: document.getElementById(button.getAttribute('aria-controls')) }));
 let closing;
-if (matchMedia('(hover:hover)').matches) for (const el of [megaButton, mega]) {
-  el.addEventListener('pointerenter', () => { clearTimeout(closing); setMega(true); });
-  el.addEventListener('pointerleave', () => { closing = setTimeout(setMega, 200, false); });
+const setMega = (which, open = true) => {
+  clearTimeout(closing);
+  for (const m of megas) { const on = open && m === which; m.button.setAttribute('aria-expanded', on); m.panel.hidden = !on; }
+};
+for (const m of megas) {
+  const { button, panel } = m, item = button.parentElement;
+  if (hover.matches) for (const el of [button, panel]) {
+    el.addEventListener('pointerenter', () => setMega(m));
+    el.addEventListener('pointerleave', () => { clearTimeout(closing); closing = setTimeout(setMega, 200, null); });
+  }
+  button.addEventListener('click', e => setMega(m, e.detail && hover.matches ? true : panel.hidden));
+  item.addEventListener('focusout', e => { if (e.relatedTarget && !item.contains(e.relatedTarget)) setMega(null); });
 }
-megaButton.addEventListener('click', e => { clearTimeout(closing); setMega(e.detail && matchMedia('(hover:hover)').matches ? true : mega.hidden); });
-document.addEventListener('click', e => { if (!mega.contains(e.target) && !megaButton.contains(e.target)) setMega(false); });
-mega.addEventListener('focusout', e => { if (e.relatedTarget && !mega.contains(e.relatedTarget)) setMega(false); });
+document.addEventListener('click', e => { if (!megas.some(m => m.button.parentElement.contains(e.target))) setMega(null); });
 
 // Mobil menü: açıkken arkadaki sayfa kilitlenir
 const menuButton = $('.menu-button'), menu = $('#mobile-menu');
@@ -67,7 +73,8 @@ matchMedia('(min-width:1024px)').addEventListener('change', () => setMenu(false)
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (!mega.hidden) { const inside = mega.contains(document.activeElement); setMega(false); if (inside) megaButton.focus(); }
+  const open = megas.find(m => !m.panel.hidden);
+  if (open) { const inside = open.panel.contains(document.activeElement); setMega(null); if (inside) open.button.focus(); }
   if (!menu.hidden) { setMenu(false); menuButton.focus(); }
 });
 
