@@ -1,0 +1,61 @@
+/* Stil rehberinin tamamı burada: renk, yazı, boşluk, köşe. Başka dosyada ham renk kodu yazılmaz. */
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-500.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-display:swap;src:url(fonts/spacegrotesk-600.woff2) format("woff2")}
+
+:root{
+  /* Renk paleti */
+  --blue:#2350d8;        /* Ana mavi: butonlar, bağlantılar */
+  --blue-dark:#1b3fb0;   /* Koyu mavi: hover */
+  --blue-light:#e8eeff;  /* Açık mavi: zemin vurgusu */
+  --blue-on-dark:#8fb0ff;/* Koyu zeminde mavi */
+  --amber:#d9822b;       /* İkincil kehribar */
+  --amber-dark:#b45309;  /* Aydınlatma ikonu */
+  --amber-light:#fff1df;
+  --ink:#15171c;         /* Mürekkep: başlık, koyu zemin */
+  --text:#3d424c;        /* Gövde metni */
+  --muted:#5a606b;       /* Açıklama */
+  --line:#c4c8c0;        /* Form kenarı */
+  --hairline:#e3e5e0;    /* Kart kenarı, ayraç */
+  --ground:#f3f4f1;      /* Sayfa zemini */
+  --white:#fff;
+  --green:#1d7a45;       /* Başarı */
+  --green-light:#e4f4ea;
+  --red:#b42318;         /* Hata */
+  --gray-light:#f0f1ee;
+  --disabled:#daddd6;
+  --disabled-text:#6a706a;
+  --switch-off:#8a8f88;
+  --on-dark:#c9cdd4;     /* Koyu zeminde metin */
+  --on-dark-muted:#aeb4be;
+
+  /* Yazı: ağırlık boyut/satır aralığı aile. 1rem = 16px */
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --sans:Inter,system-ui,sans-serif;
+  --h1:600 2.125rem/1.147 var(--display);   /* mobil 34/39 */
+  --h2:600 1.75rem/1.2 var(--display);
+  --h3:600 1.3125rem/1.334 var(--display);
+  --body:400 1rem/1.5625 var(--sans);       /* mobil 16/25 */
+  --small:400 .875rem/1.5 var(--sans);      /* 14/21 */
+  --label:600 .9375rem/1.467 var(--sans);   /* 15/22 */
+  --button:600 1rem/1.25 var(--sans);
+
+  /* Köşe yarıçapı */
+  --r-control:14px;--r-card:20px;--r-media:24px;--r-panel:28px;
+
+  /* Boşluk ve ızgara */
+  --gutter:24px;--gap:24px;--section:64px;--header:64px;
+
+  --shadow:0 14px 34px rgba(21,23,28,.22);
+  --focus:3px solid var(--blue);
+  --quick:.18s ease;
+}
+@media (min-width:768px){:root{--section:88px;--h1:600 3rem/1.08 var(--display);--h2:600 2.25rem/1.15 var(--display)}}
+@media (min-width:1024px){:root{
+  --header:88px;--section:104px;
+  --h1:600 clamp(3rem,4.45vw,4rem)/1.0625 var(--display); /* 64/68 */
+  --h2:600 2.5rem/1.15 var(--display);                    /* 40/46 */
+  --h3:600 1.5rem/1.25 var(--display);                    /* 24/30 */
+  --body:400 1.0625rem/1.588 var(--sans);                 /* 17/27 */
+}}
