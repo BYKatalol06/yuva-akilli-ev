@@ -1,0 +1,12 @@
+{
+  "name": "yuva-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yuva akıllı ev web sitesi: Türkçe ve İngilizce, bağımlılıksız statik site",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node tools/serve.js",
+    "assets": "node tools/make-fonts.js && node tools/make-images.js"
+  },
+  "engines": { "node": ">=20" }
+}
