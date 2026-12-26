@@ -1,0 +1,34 @@
+{"slug":"arayuz","title":"İyi bir akıllı ev ekranı nasıl olur?","dek":"Evdeki en teknik kişi değil, en aceleci kişi rahat etmeli. Bu sitedeki paneli ve mobil ekranları tasarlarken uyduğumuz ilkeler.","photo":"okuma","alt":"Lambanın yanında koltukta oturup okuyan bir adam","screen":"Mobile-Home","screenNote":"Ana sayfa. En sık yapılan işler tek dokunuşla burada.",
+"short":["Işığı kapatmak tek dokunuş olmalı.","Bekleme, hata ve çevrimdışı durumları açıkça görünmeli.","Kilit açmak gibi riskli işler onay istemeli."],
+"sources":[["W3C, WCAG 2.2: en küçük hedef boyutu","https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"],["W3C, WCAG 2.2: yazı kontrastı","https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"]]}
+---
+<p>Akıllı ev uygulamasını çocuklar, büyükanneler ve gece yarısı uykulu insanlar kullanır. Bir ekranı tasarlarken sorulacak soru "kaç özellik sığar?" değil, "karanlıkta, tek elle kullanılır mı?" olmalı.</p>
+
+<h2>En sık iş, en yakın yerde</h2>
+<p>İnsanlar uygulamayı çoğu zaman bir ışığı kapatmak için açar. Bu yüzden ana sayfada önce sahneler ve favori cihazlar durur. Ayrıntı isteyen karta dokunur, istemeyen anahtarı çevirip çıkar.</p>
+
+<h2>Ev, oda, cihaz</h2>
+<p>İnsanlar evini cihaz listesi olarak değil, odalar olarak düşünür. "Zigbee ampul 3" yerine "Yatak Odası, Başucu Lambası" yazmak hem ekranı hem sesli komutu kolaylaştırır. <a href="panel.html#odalar">Odalar</a> ekranı bu düzeni izler.</p>
+
+<h2>Beklemeyi saklamayın</h2>
+<p>Gerçek cihaz bazen yarım saniye, bazen beş saniye sonra cevap verir. Düğme hemen "açık" görünüp lamba yanmazsa kullanıcı uygulamaya güvenmez. Tasarımda ara durum var: "Açılıyor…". Cihaz cevap vermiyorsa da soluk bir kart ve "Bağlantı yok" yazısı.</p>
+
+<h2>Riskli işte bir adım fazla</h2>
+<p>Işığı yanlışlıkla kapatmak önemsizdir, kapıyı yanlışlıkla açmak değildir. Kilit açılırken arayüz ikinci bir dokunuş ister. Diğer işlerde onay sormak yerine "Geri al" sunar, çünkü sürekli onay penceresi görenler okumadan basmaya başlar.</p>
+
+<h2>Renk tek başına yetmez</h2>
+<p>Açık cihaz yalnızca renkle değil, yazıyla ve anahtarın konumuyla da belli olur. Erişilebilirlik ölçütü WCAG 2.2, normal yazıda en az 4,5'e 1 kontrast ister ve dokunulan alanın en az 24 piksel olmasını şart koşar. Biz telefon düğmelerinde 44 piksel civarını hedefledik.</p>
+
+<h2>Gece de kullanılacak</h2>
+<p>Koyu tema burada süs değildir. Yatakta parlayan beyaz bir ekran, kapattığınız ışıktan daha çok uyandırır. Uygulamada <a href="panel.html#ayarlar">Ayarlar</a> ekranını açıp koyu temayı seçin.</p>
+
+<h2>Telefon hızlı, web geniş</h2>
+<table class="stack">
+<thead><tr><th></th><th>Telefon</th><th>Web paneli</th></tr></thead>
+<tbody>
+<tr><td><b>Amaç</b></td><td>Hızlı kontrol</td><td>Düzenleme ve genel bakış</td></tr>
+<tr><td><b>Ana ekran</b></td><td>Sahneler, altı favori</td><td>Özet kutuları, odalar, son olaylar</td></tr>
+<tr><td><b>En iyi olduğu iş</b></td><td>Işık, kilit, uyarı</td><td>Otomasyon kurma, enerji grafiği, kullanıcılar</td></tr>
+</tbody>
+</table>
+<p>İkisi aynı evi yönetir. <a href="panel.html">Paneli açın</a>, bir ışığı kapatın, sonra telefon görünümüne geçin: orada da kapalı olduğunu göreceksiniz.</p>

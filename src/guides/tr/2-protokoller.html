@@ -1,0 +1,32 @@
+{"slug":"protokoller","title":"Wi-Fi, Zigbee, Thread, Matter: hangisi size uyar?","dek":"Kutuların üstündeki logolar cihazın hangi dili konuştuğunu söyler. Yanlış dili seçerseniz cihaz evinizdeki sisteme katılamaz.","photo":"kablolar","alt":"Tavandan sarkan, sıcak ışıklı filamanlı ampuller","screen":"Mobile-AddDevice","screenNote":"Cihaz ekleme ekranı. Yakındaki bir cihazı seçip üç adımda ekleyin.",
+"short":["Matter bir kablosuz ağ değil, ortak bir dildir. Wi-Fi ya da Thread üzerinden konuşur.","Pille çalışan sensörlerde Wi-Fi yerine Zigbee, Z-Wave ya da Thread arayın.","Z-Wave cihazlarda frekans bölgeye göre değişir, yurt dışından almadan önce kontrol edin."],
+"sources":[["CSA, Matter 1.6 duyurusu (17 Haziran 2026)","https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/"],["CSA, Matter 1.5: kameralar ve enerji yönetimi (Kasım 2025)","https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/"],["Homey, Thread, Zigbee, Z-Wave ve Wi-Fi karşılaştırması","https://homey.app/en-us/wiki/thread-vs-zigbee-z-wave-wi-fi-and-433-mhz-compared/"],["Silicon Labs, ülkelere göre Z-Wave frekansları","https://www.silabs.com/wireless/z-wave/global-regions"]]}
+---
+<p>Akıllı ev cihazları birbirleriyle radyo dalgalarıyla konuşur. Bu konuşmanın kurallarına <strong>protokol</strong> denir. Hepsinin güçlü ve zayıf yanı farklıdır, bu yüzden bir evde iki üç protokolün birlikte bulunması normaldir.</p>
+
+<table class="stack">
+<thead><tr><th>Protokol</th><th>Merkez gerekir mi?</th><th>Pil dostu mu?</th><th>En uygun olduğu yer</th></tr></thead>
+<tbody>
+<tr><td><b>Wi-Fi</b></td><td>Hayır, modeminiz yeter</td><td>Hayır, çok güç çeker</td><td>Kamera, priz, televizyon</td></tr>
+<tr><td><b>Zigbee</b></td><td>Evet</td><td>Evet</td><td>Ampul, sensör, düğme</td></tr>
+<tr><td><b>Z-Wave</b></td><td>Evet</td><td>Evet</td><td>Kilit, kalın duvarlı evler</td></tr>
+<tr><td><b>Thread</b></td><td>Sınır yönlendirici ister</td><td>Evet</td><td>Yeni nesil sensör ve ampuller</td></tr>
+<tr><td><b>Bluetooth</b></td><td>Yakındayken hayır</td><td>Evet</td><td>Kilit, ilk kurulum</td></tr>
+</tbody>
+</table>
+
+<h2>Mesh ağ ne demek?</h2>
+<p>Zigbee, Z-Wave ve Thread cihazları sinyali birbirine aktarabilir. Salondaki priz, yatak odasındaki sensörün mesajını merkeze taşır. Buna <strong>mesh</strong> (örgü) ağ denir. Prize takılı cihaz sayısı arttıkça ağ genellikle güçlenir. Pille çalışan cihazlar ise pili korumak için aktarma yapmaz.</p>
+
+<h2>Matter neyi değiştirdi?</h2>
+<p>Eskiden her marka kendi uygulamasını isterdi. Matter; Apple, Google, Amazon ve Samsung gibi şirketlerin üzerinde anlaştığı ortak bir dildir. Üzerinde Matter logosu olan bir ampul bu sistemlerin hepsine eklenebilir. Matter yeni bir radyo değildir, var olan Wi-Fi ya da Thread ağını kullanır.</p>
+<p>Standart hızlı ilerliyor. Kasım 2025'te çıkan 1.5 sürümü kameraları ve enerji yönetimini ekledi. Haziran 2026'daki 1.6 sürümü yeni cihaz türü getirmedi, kurulumu kolaylaştırdı:</p>
+<ul>
+<li><strong>NFC ile kurulum:</strong> Telefonu cihaza yaklaştırmak yetiyor. Ampulü daha duya takmadan, elektriksiz tanıtabiliyorsunuz.</li>
+<li><strong>Ortak ağ (Joint Fabric):</strong> Eklediğiniz cihaz, izin verdiğiniz bütün sistemlerde aynı anda görünüyor.</li>
+</ul>
+<p>Yeni sürümün çıkması elinizdeki ürünün onu desteklediği anlamına gelmez. Üreticinin güncelleme yayımlaması gerekir, bu yüzden kutuda sürüm bilgisini arayın.</p>
+
+<h2>Hangisini seçmeli?</h2>
+<p>Bir iki prizle başlayacaksanız Wi-Fi yeterli. On cihazı geçeceğinizi düşünüyorsanız ya da kapı ve pencere sensörü istiyorsanız bir merkez alın. Yeni alacağınız cihazlarda Matter desteğini öne koyun: marka değiştirirseniz cihazı çöpe atmanız gerekmez.</p>
+<p class="note">Z-Wave cihazlar ülkeye göre farklı frekans kullanır; Avrupa'da 868 MHz, Amerika'da 908 MHz civarıdır. Farklı bölgenin cihazı evinizdeki ağı duymaz. Yurt dışından sipariş vermeden önce bölge kodunu kontrol edin.</p>

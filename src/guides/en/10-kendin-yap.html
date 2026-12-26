@@ -1,0 +1,68 @@
+{"title":"Build your own sensor","dek":"A small board, a temperature sensor and a few lines of text. Your first smart device, with no soldering and no mains power.","alt":"Close-up of a small Wi-Fi board on a breadboard","screenNote":"The climate screen. The sensor you build feeds a screen like this with the room temperature.",
+"short":["The ESP32 is a small, cheap board with Wi-Fi built in.","With ESPHome you do not write a program, you list what you want.","Start with projects powered only by USB. Do not touch 220 volts."],
+"sources":["ESPHome, getting started with Home Assistant","ESPHome, DHT temperature and humidity sensor","ESPHome, connecting the board by USB","ESPHome, door and button inputs","ESPHome, encrypted connection"]}
+---
+<p>Buying a sensor is easier. But when you build one, you know what is inside, your data goes to nobody's server, and your next idea does not have to wait for a shop.</p>
+
+<h2>Two words</h2>
+<dl>
+<dt>ESP32</dt><dd>A <strong>microcontroller</strong>: a tiny computer with no screen or operating system that does one job without stopping. Wi-Fi is built in.</dd>
+<dt>ESPHome</dt><dd>A free tool that lets you tell the board what to do in a plain text file. It turns the file into a program and loads it onto the board.</dd>
+</dl>
+
+<h2>What you need</h2>
+<ul>
+<li>An ESP32 development board</li>
+<li>A DHT22 temperature and humidity sensor. Get the module with three pins; most have the resistor on board.</li>
+<li>Three jumper wires</li>
+<li>A USB cable that <strong>carries data</strong>. Charge-only cables do not work, and this is where most first tries get stuck.</li>
+<li>A running <a href="yazi-home-assistant.html">Home Assistant</a></li>
+</ul>
+
+<h2>Wiring</h2>
+<table class="stack">
+<thead><tr><th>On the sensor</th><th>On the board</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td><b>+ or VCC</b></td><td>3V3</td><td>Power</td></tr>
+<tr><td><b>- or GND</b></td><td>GND</td><td>Ground</td></tr>
+<tr><td><b>OUT or DATA</b></td><td>GPIO4</td><td>Carries the reading</td></tr>
+</tbody>
+</table>
+<p>The order of the pins differs between modules. Follow the labels, not the order, and unplug the USB cable while you connect. If you bought the bare sensor with four pins, put a resistor of about 4.7 kΩ between DATA and 3V3.</p>
+
+<h2>Software</h2>
+<ol>
+<li>Install the ESPHome Device Builder app in Home Assistant.</li>
+<li>Create a new device. The wizard asks for the board type and your Wi-Fi details, and makes the connection key itself.</li>
+<li>Add these lines at the <strong>very end</strong> of the file it creates.</li>
+</ol>
+<pre><code>sensor:
+  - platform: dht
+    model: DHT22
+    pin: GPIO4
+    update_interval: 60s
+    temperature:
+      name: "Living Room Temperature"
+    humidity:
+      name: "Living Room Humidity"</code></pre>
+<p>The spaces at the start of each line matter. They show what belongs to what. This format is called <strong>YAML</strong>. If you remove the spaces, the file gives an error.</p>
+<ol start="4">
+<li>Press Install. The first time goes over the USB cable, later ones over Wi-Fi.</li>
+<li>Home Assistant finds the new device by itself within a few minutes. Accept the suggestion it shows.</li>
+</ol>
+
+<h2>If no value arrives</h2>
+<ul>
+<li>Check the model name. DHT11 and DHT22 look very alike, and the wrong one in the file gives odd values.</li>
+<li>Check that the DATA wire really is on GPIO4.</li>
+<li>Shorten the wire. A long one spoils the reading.</li>
+<li>If the computer does not see the board at all, change the USB cable first.</li>
+</ul>
+
+<h2>Three ideas for next time</h2>
+<ul>
+<li><strong>Door sensor:</strong> A magnetic switch and two wires. You get a message when the door opens.</li>
+<li><strong>Plant moisture:</strong> A plant that says "water me" when its soil is dry.</li>
+<li><strong>Desk button:</strong> A real button that runs the "Movie Mode" scene.</li>
+</ul>
+<p class="note">The internet is full of relay projects that switch sockets and lamps. These run on mains power, where a mistake means fire or electric shock. Use certified products for that and leave the fitting to an electrician. Do not use your own device in place of a smoke or gas detector either.</p>

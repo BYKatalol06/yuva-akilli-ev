@@ -1,0 +1,40 @@
+{"title":"First steps with Home Assistant","dek":"Free software that brings every brand in your home onto one screen. What does it need, how do you set it up, and who should skip it?","alt":"A Raspberry Pi 5 board on a white background","screenNote":"A home with no devices yet. Every setup starts empty like this.",
+"short":["It is free and runs inside your home, but needs a small computer that stays on.","The easiest start is the ready-made box, the most flexible is a Raspberry Pi 4 or 5.","After setup, update and back up first."],
+"sources":["Home Assistant, installation options","Home Assistant, Raspberry Pi installation","Home Assistant Green","Home Assistant, first start","Home Assistant, Matter support","Home Assistant, 2026.12.2 security update (11 December 2026)"]}
+---
+<p>Your Philips bulb, Xiaomi sensor and Samsung AC each want their own app. Home Assistant is open source software that brings them together on one screen. <strong>Open source</strong> means that its code is public: it is free, and it does not close because one company gave up on it.</p>
+<p>Its main feature is that it runs inside your home. Your data stays there, and you can control your home when the internet is down. Devices that depend on the cloud are the exception. They still need the internet.</p>
+
+<h2>Three ways to start</h2>
+<table class="stack">
+<thead><tr><th>Route</th><th>Who is it for?</th><th>Good to know</th></tr></thead>
+<tbody>
+<tr><td><b>Ready-made box (Green)</b></td><td>People who want no fuss</td><td>Comes with the software installed. The maker's suggested price is 179 euros; it may differ in your country.</td></tr>
+<tr><td><b>Raspberry Pi 4 or 5</b></td><td>People who like to tinker</td><td>Needs at least 2 GB of memory and a 32 GB microSD card.</td></tr>
+<tr><td><b>A computer you have</b></td><td>People with a machine that is always on</td><td>You need to know virtual machines or containers.</td></tr>
+</tbody>
+</table>
+<p>A Raspberry Pi is a computer the size of a credit card. Buy its own power supply with it. A USB port on a computer is not enough, and phone chargers may not suit it either. Connect it to the router by cable if you can.</p>
+
+<h2>Setup in six steps</h2>
+<ol>
+<li>Write the Home Assistant operating system to a microSD card with the instructions on the official site. The ready-made box skips this step.</li>
+<li>Insert the card, then connect the network cable and power.</li>
+<li>On a computer on the same network, open <code>homeassistant.local</code>. If that fails, try <code>homeassistant.local:8123</code>.</li>
+<li>Wait for it to get ready. The first start can take 20 minutes or more and needs the internet.</li>
+<li>Create your account and enter your home's location and time zone. Sunset rules depend on this location.</li>
+<li>Look at the list of devices found on the network and add the ones you want.</li>
+</ol>
+
+<h2>One more part for Zigbee and Thread</h2>
+<p>Wi-Fi devices need no extra hardware. Zigbee sensors need a USB radio plugged into the computer; the project's own is the Connect ZBT-2. Thread devices need a <strong>border router</strong>. A HomePod mini or second-generation Nest Hub can do that job if you have one. We explain the differences in the <a href="yazi-protokoller.html">guide to protocols</a>.</p>
+
+<h2>Three jobs for the first week</h2>
+<ul>
+<li><strong>Update.</strong> In December 2026 a critical security hole was closed in version 2026.12.2. If yours is older, upgrade right away.</li>
+<li><strong>Back up.</strong> microSD cards can fail. Keep the backup somewhere else, not on the same card.</li>
+<li><strong>Do not open a door to the outside.</strong> Exposing the panel to the internet with port forwarding is risky. For remote access use the project's own service or a VPN. A VPN builds an encrypted tunnel between your home and your phone.</li>
+</ul>
+
+<h2>Who should skip it?</h2>
+<p>If you have three bulbs of a single brand, that brand's app is enough. Home Assistant needs care now and then: updates, backups, sometimes a broken connection. If nobody will do that, the family will look at you when the lights do not come on.</p>

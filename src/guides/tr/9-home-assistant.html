@@ -1,0 +1,40 @@
+{"slug":"home-assistant","title":"Home Assistant'a ilk adım","dek":"Evdeki bütün markaları tek ekranda toplayan ücretsiz yazılım. Ne ister, nasıl kurulur ve kimin işine yaramaz?","photo":"merkez","alt":"Beyaz zemin üzerinde bir Raspberry Pi 5 kartı","screen":"Mobile-Empty","screenNote":"Henüz cihaz eklenmemiş ev ekranı. Her kurulum böyle boş başlar.",
+"short":["Ücretsizdir ve evin içinde çalışır, ama sürekli açık duran küçük bir bilgisayar ister.","En kolay başlangıç hazır kutu, en esnek olanı Raspberry Pi 4 ya da 5.","Kurduktan sonra ilk iş güncelleme ve yedek."],
+"sources":[["Home Assistant, kurulum seçenekleri","https://www.home-assistant.io/installation/"],["Home Assistant, Raspberry Pi kurulumu","https://www.home-assistant.io/installation/raspberrypi/"],["Home Assistant Green","https://www.home-assistant.io/green/"],["Home Assistant, ilk açılış","https://www.home-assistant.io/getting-started/onboarding/"],["Home Assistant, Matter desteği","https://www.home-assistant.io/integrations/matter/"],["Home Assistant, 2026.12.2 güvenlik güncellemesi (11 Aralık 2026)","https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/"]]}
+---
+<p>Philips ampulün, Xiaomi sensörün ve Samsung klimanın her biri kendi uygulamasını ister. Home Assistant bunları tek ekranda birleştiren, açık kaynaklı bir yazılımdır. <strong>Açık kaynak</strong>, kodunun herkese açık olması demektir: ücretsizdir ve bir şirket vazgeçti diye kapanmaz.</p>
+<p>En önemli özelliği, evin içinde çalışmasıdır. Verileriniz evde kalır, internet kesildiğinde de evinizi yönetebilirsiniz. Bulutla çalışan cihazlar bunun dışındadır, onlar yine internet ister.</p>
+
+<h2>Üç yoldan biri</h2>
+<table class="stack">
+<thead><tr><th>Yol</th><th>Kime uygun?</th><th>Bilmeniz gereken</th></tr></thead>
+<tbody>
+<tr><td><b>Hazır kutu (Green)</b></td><td>Uğraşmak istemeyene</td><td>Yazılım yüklü gelir. Üreticinin önerdiği fiyat 179 avro, Türkiye fiyatı farklı olabilir.</td></tr>
+<tr><td><b>Raspberry Pi 4 ya da 5</b></td><td>Kurcalamayı sevene</td><td>En az 2 GB bellek ve 32 GB microSD kart gerekir.</td></tr>
+<tr><td><b>Var olan bilgisayar</b></td><td>Evde sürekli açık makinesi olana</td><td>Sanal makine ya da konteyner bilgisi ister.</td></tr>
+</tbody>
+</table>
+<p>Raspberry Pi, kredi kartı büyüklüğünde bir bilgisayardır. Alırken kendi güç adaptörünü de alın. Bilgisayarın USB girişi yetmez, telefon şarj aletleri de uygun olmayabilir. Mümkünse modeme kabloyla bağlayın.</p>
+
+<h2>Kurulum altı adımda</h2>
+<ol>
+<li>Home Assistant işletim sistemini resmî sitedeki yönergeyle microSD karta yazın. Hazır kutuda bu adım yoktur.</li>
+<li>Kartı takın, ağ kablosunu ve gücü bağlayın.</li>
+<li>Aynı ağdaki bir bilgisayardan <code>homeassistant.local</code> adresini açın. Açılmazsa <code>homeassistant.local:8123</code> yazın.</li>
+<li>Hazırlanmasını bekleyin. İlk açılış 20 dakika ya da daha uzun sürebilir, internet gerekir.</li>
+<li>Hesabınızı oluşturun, evin konumunu ve saat dilimini girin. Gün batımı kuralları bu konuma göre çalışır.</li>
+<li>Ağda bulunan cihazların listesine bakın, istediklerinizi ekleyin.</li>
+</ol>
+
+<h2>Zigbee ve Thread için bir parça daha</h2>
+<p>Wi-Fi cihazlar ek donanım istemez. Zigbee sensörler içinse bilgisayara takılan bir USB radyo gerekir, projenin kendi ürünü Connect ZBT-2'dir. Thread cihazlar bir <strong>sınır yönlendirici</strong> ister. Evinizde HomePod mini ya da ikinci nesil Nest Hub varsa bu görevi o yapabilir. Farkları <a href="yazi-protokoller.html">protokoller yazısında</a> anlattık.</p>
+
+<h2>İlk haftanın üç işi</h2>
+<ul>
+<li><strong>Güncelleyin.</strong> Aralık 2026'da kritik bir güvenlik açığı 2026.12.2 sürümüyle kapatıldı. Daha eski bir sürüm kullanıyorsanız beklemeden yükseltin.</li>
+<li><strong>Yedek alın.</strong> microSD kartlar bozulabilir. Yedeği aynı kartta değil, başka bir yerde saklayın.</li>
+<li><strong>Dışarıya kapı açmayın.</strong> Modemden port yönlendirerek paneli internete açmak risklidir. Uzaktan erişim için projenin kendi hizmetini ya da bir VPN kullanın. VPN, evinizle telefonunuz arasında şifreli bir tünel kurar.</li>
+</ul>
+
+<h2>Kimin işine yaramaz?</h2>
+<p>Üç ampulünüz ve tek bir markanız varsa o markanın uygulaması yeter. Home Assistant arada bakım ister: güncelleme, yedek, bazen bozulan bir bağlantı. Bunları yapacak kimse yoksa evdekiler ışığı açamadığında size bakacaktır.</p>

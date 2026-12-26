@@ -1,5 +1,5 @@
-// Fotoğrafları tasarımdaki çerçevelere göre kırpar ve WebP olarak kaydeder (1x ve 2x).
-// Çalıştırma: node tools/make-images.js
+// Fotoğrafları tasarımdaki çerçevelere göre kırpar ve WebP olarak kaydeder.
+// Çalıştırma: npm run assets   (yalnızca bazıları için: node tools/make-images.js lamp guide)
 const fs = require('fs'), path = require('path'), { openChrome } = require('./chrome.js');
 const IN = path.join(__dirname, '../design/photos'), OUT = path.join(__dirname, '../src/img');
 // ad, kaynak, genişlik, yükseklik, odak x%, odak y%, kaydedilecek katlar
@@ -9,13 +9,26 @@ const CROPS = [
   ['hero-movie', 'salon-kopek.jpg', 690, 568, 50, 45, [1, 2]],
   ['family', 'aile.jpg', 588, 520, 62, 50, [1, 2]],
   ['panel-web', 'panel-web.png', 792, 520, 50, 0, [1, 1.8]],
-  ['panel-phone', 'uygulama-koyu.png', 192, 406, 0, 0, [1, 2]]
+  ['panel-phone', 'uygulama-koyu.png', 192, 406, 0, 0, [1, 2]],
+  ['lamp', 'lamba.jpg', 690, 560, 58, 60, [1, 2]],
+  ['lamp-m', 'lamba.jpg', 390, 292, 60, 60, [2, 3]],
+  ['lamp-table', 'lamba-masa.jpg', 440, 298, 50, 50, [1, 2.8]],
+  ['lamp-shade', 'lamba-baslik.jpg', 438, 296, 50, 50, [1, 1.3]],
+  ['lamp-body', 'lamba-govde.jpg', 468, 316, 50, 50, [1]],
+  ['lamp-card', 'lamba-masa.jpg', 320, 365, 78, 50, [1, 2]],
+  ['lamp-card-m', 'lamba-masa.jpg', 340, 200, 50, 38, [2, 3]],
+  ['bedroom', 'yatak-odasi.jpg', 588, 440, 60, 50, [1, 2]],
+  ['modern-house', 'ev-modern.jpg', 588, 440, 50, 62, [1, 2]],
+  ['contact-house', 'ev-modern.jpg', 486, 268, 50, 62, [1, 2]],
+  ...fs.readdirSync(path.join(IN, 'guides')).filter(f => f !== 'salon.jpg').map(f => ['guide-' + f.slice(0, -4), 'guides/' + f, 640, 427, 50, 50, [1, 1.9]])
 ];
+const only = process.argv.slice(2);
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const chrome = await openChrome();
   try {
     for (const [name, src, w, h, px, py, scales] of CROPS) {
+      if (only.length && !only.some(x => name.startsWith(x))) continue;
       const type = src.endsWith('.png') ? 'png' : 'jpeg', data = fs.readFileSync(path.join(IN, src)).toString('base64');
       for (const s of scales) {
         const W = Math.round(w * s), H = Math.round(h * s);
