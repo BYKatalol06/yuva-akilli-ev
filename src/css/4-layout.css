@@ -45,6 +45,7 @@
 .mega a{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-control)}
 .mega a:is(:hover,:focus-visible){background:var(--ground)}
 .mega b{display:block;font:600 1rem/1.4375 var(--sans)}
+.mega .small{display:block}
 @media (prefers-reduced-motion:no-preference){.mega{animation:menu-in .16s ease}}
 
 /* Sayfa altı */
