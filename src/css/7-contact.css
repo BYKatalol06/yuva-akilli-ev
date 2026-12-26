@@ -1,0 +1,40 @@
+/* İletişim */
+.contact{padding-block:26px var(--section);gap:32px var(--gap)}
+.contact-info{display:contents}
+.contact h1{font-size:1.875rem;line-height:1.167}
+.contact-info .lead{display:none}
+.ways{order:1;display:grid;gap:20px}
+.ways li{display:flex;align-items:center;gap:16px}
+.ways .tile{width:52px;height:52px;border-radius:15px}.ways .icon{width:24px;height:24px}
+.ways b{display:block;font:600 1.0625rem/1.47 var(--sans)}
+.ways a{position:relative}.ways a::before{content:"";position:absolute;inset:-10px 0}
+.ways a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.contact-info>img{order:2;width:100%;aspect-ratio:486/268;border-radius:var(--r-media)}
+.contact-card{margin-top:-14px;border:0;background:none}
+.contact-form{display:grid;gap:18px}
+.contact-form h2{display:none}
+.contact-form .field{gap:7px}
+.contact-form .btn{width:100%}
+.sent{outline-offset:12px}.sent h2{margin:20px 0 12px}.sent .btn{margin-top:28px}
+.sent .tile{width:56px;height:56px}
+@media (min-width:768px){
+  .contact{padding-top:56px}
+  .contact h1{font:var(--h1)}
+  .contact-info{display:block}
+  .contact-info .lead{display:block;max-width:430px;margin-top:20px}
+  .ways{margin-top:38px}
+  .contact-info>img{margin-top:44px}
+  .contact-card{margin:0;padding:44px 40px 48px;border:1px solid var(--hairline);border-radius:var(--r-panel);background:var(--white)}
+  .contact-form{gap:24px}.contact-form .field{gap:8px}
+  .contact-form h2{display:block;font-size:1.75rem;line-height:1.215;letter-spacing:0}
+  .contact-form .field textarea:not([hidden]){height:148px}
+}
+@media (min-width:1024px){
+  .contact{padding-block:88px 104px}
+  .contact h1{font-size:3.5rem;line-height:1.0714}
+  .contact-info{grid-column:span 5}
+  .contact-card{grid-column:8/-1;align-self:start}
+  .faq-section{padding-block:88px 96px}
+  .faq-section h2{grid-column:span 4}.faq-section .faq{grid-column:6/-1}
+}
+@media (min-width:1200px){.contact-card{padding-inline:71px}}
