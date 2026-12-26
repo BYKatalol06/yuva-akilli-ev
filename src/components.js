@@ -20,7 +20,18 @@ const image = (c, { src, sizes, w, h, alt, eager }) => {
   return `<img src="${c.asset}img/${src.name}-${src.widths[0]}.webp" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
 };
 
-const cta = (c, title, text) => `<section class="cta-section wrap"><div class="cta"><div><h2>${title}</h2><p class="lead">${text}</p></div>${button(c.t('Hemen Başla', 'Get Started'), c.to('products'))}</div></section>`;
+// Kayıtlı görseller: ad → [genişlikler, en, boy]
+const PICTURES = { lamp: [[690, 1380], 690, 560], 'lamp-m': [[780, 1170], 390, 292], 'lamp-table': [[440, 1232], 440, 298], 'lamp-shade': [[438, 569], 438, 296], 'lamp-body': [[468], 468, 316], 'lamp-card': [[320, 640], 320, 365], 'lamp-card-m': [[680, 1020], 340, 200], bedroom: [[588, 1176], 588, 440], 'modern-house': [[588, 1176], 588, 440], 'contact-house': [[486, 972], 486, 268], family: [[588, 1176], 588, 520], 'hero-movie': [[690, 1380], 690, 568], 'hero-evening': [[690, 1380], 690, 568] };
+const picture = (c, name, alt, sizes, eager) => { const [widths, w, h] = PICTURES[name] || [[640, 1216], 640, 427]; return image(c, { src: { name, widths }, sizes, w, h, alt, eager }); };
+const sources = (c, name) => PICTURES[name][0].map(x => `${c.asset}img/${name}-${x}.webp ${x}w`).join(', ');
+
+// Sayfa yolu: Ana Sayfa > Ürünler > Yuva Lamba
+const crumbs = (c, ...steps) => `<nav class="crumbs wrap" aria-label="${c.t('Sayfa yolu', 'Breadcrumb')}"><ol>${[[c.t('Ana Sayfa', 'Home'), c.to('home')], ...steps].map(([label, href]) => `<li>${href ? `<a href="${href}">${label}</a>${icon('right')}` : `<span aria-current="page">${label}</span>`}</li>`).join('')}</ol></nav>`;
+
+// Sık sorulanlar: tarayıcının kendi açılır kutusu, klavyeyle de çalışır
+const faq = list => `<div class="faq">${list.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}${icon('plus')}${icon('minus')}</summary><p>${a}</p></details>`).join('')}</div>`;
+
+const cta = (c, title, text, href = c.to('products')) => `<section class="cta-section wrap"><div class="cta"><div><h2>${title}</h2><p class="lead">${text}</p></div>${button(c.t('Hemen Başla', 'Get Started'), href)}</div></section>`;
 
 const NAV = [['home', 'home', 'Ana Sayfa', 'Home'], ['solutions', 'bulb', 'Çözümler', 'Solutions'], ['products', 'cart', 'Ürünler', 'Products'], ['support', 'clock', 'Destek', 'Support'], ['contact', 'mail', 'İletişim', 'Contact']];
 const current = (c, id) => c.section === id ? ' aria-current="page"' : '';
@@ -29,19 +40,19 @@ const header = c => `<header class="site-header"><div class="wrap">${logo(c)}
 <nav class="main-nav" aria-label="${c.t('Ana menü', 'Main menu')}"><ul>${NAV.map(([id, , tr, en]) => id === 'solutions'
   ? `<li><button type="button" aria-expanded="false" aria-controls="mega"${current(c, id)}>${c.t(tr, en)}${icon('down')}</button></li>`
   : `<li><a href="${c.to(id)}"${current(c, id)}>${c.t(tr, en)}</a></li>`).join('')}</ul></nav>
-<div class="header-end"><a class="lang" href="${c.other}" hreflang="${c.t('en', 'tr')}" lang="${c.t('en', 'tr')}" aria-label="${c.t('EN, English version', 'TR, Türkçe sürüm')}">${c.t('EN', 'TR')}</a><a class="cart" href="${c.to('cart')}">${icon('cart')}${c.t('Sepet', 'Cart')}</a>${button(c.t('Hemen Başla', 'Get Started'), c.to('products'))}<button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${c.t('Menü', 'Menu')}">${icon('menu', 'open')}${icon('close', 'close')}</button></div>
+<div class="header-end"><a class="lang" href="${c.other}" hreflang="${c.t('en', 'tr')}" lang="${c.t('en', 'tr')}" aria-label="${c.t('EN, English version', 'TR, Türkçe sürüm')}">${c.t('EN', 'TR')}</a><a class="cart" href="${c.to('cart')}">${icon('cart')}${c.t('Sepet', 'Cart')}<span class="cart-count" hidden></span></a>${button(c.t('Hemen Başla', 'Get Started'), c.to('products'))}<button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="${c.t('Menü', 'Menu')}">${icon('menu', 'open')}${icon('close', 'close')}</button></div>
 <div class="card mega" id="mega" hidden>${solutions.map(s => `<a href="${c.to('solutions', c.t(...s.id))}">${tile(s.icon, s.tone)}<span><b>${c.t(...s.name)}</b><span class="small">${c.t(...s.short)}</span></span></a>`).join('')}</div>
 </div></header>
-<nav class="mobile-menu" id="mobile-menu" aria-label="${c.t('Mobil menü', 'Mobile menu')}" hidden><ul>${NAV.map(([id, i, tr, en]) => `<li><a href="${c.to(id)}"${current(c, id)}>${icon(i)}${c.t(tr, en)}${icon('right')}</a></li>`).join('')}</ul>
+<nav class="mobile-menu" id="mobile-menu" aria-label="${c.t('Mobil menü', 'Mobile menu')}" hidden><ul>${NAV.map(([id, i, tr, en]) => `<li><a href="${c.to(id)}"${current(c, id)}>${icon(i)}${c.t(tr, en)}${icon('right')}</a></li>`).join('')}<li class="menu-cart" hidden><a href="${c.to('cart')}">${icon('cart')}${c.t('Sepet', 'Cart')}<span class="cart-count" hidden></span>${icon('right')}</a></li></ul>
 <div class="menu-foot"><div class="app-box"><strong>${c.t('Evinizi yönetin', 'Manage your home')}</strong><p>${c.t('Yuva uygulamasına geçip ışıkları ve kapıları kontrol edin.', 'Open the Yuva app to control your lights and doors.')}</p><a class="text-link" href="${c.to('app')}">${c.t('Uygulamayı aç', 'Open the app')}${icon('arrow')}</a></div>${button(c.t('Hemen Başla', 'Get Started'), c.to('products'))}</div></nav>`;
 
 const footer = c => {
   const cols = [
     [c.t('Çözümler', 'Solutions'), solutions.map(s => [c.t(...s.name), c.to('solutions', c.t(...s.id))])],
     [c.t('Destek', 'Support'), [[c.t('Kurulum rehberi', 'Setup guide'), c.to('support', c.t('kurulum', 'setup'))], [c.t('Sık sorulanlar', 'FAQ'), c.to('support', c.t('sorular', 'faq'))], [c.t('Garanti', 'Warranty'), c.to('support', c.t('garanti', 'warranty'))], [c.t('İletişim', 'Contact'), c.to('contact')]]],
-    ['Yuva', [[c.t('Hakkımızda', 'About us'), c.to('about')], [c.t('Gizlilik', 'Privacy'), c.to('privacy')], [c.t('Çerezler', 'Cookies'), c.to('cookies')]]]
+    ['Yuva', [[c.t('Rehber yazılar', 'Guides'), c.to('guides')], [c.t('Hakkımızda', 'About us'), c.to('about')], [c.t('Gizlilik', 'Privacy'), c.to('privacy')], [c.t('Çerezler', 'Cookies'), c.to('cookies')]]]
   ];
   return `<footer class="site-footer dark"><div class="wrap"><div class="grid"><div class="footer-about">${logo(c)}<p>${c.t('Evinizdeki cihazları tek yerden, sade bir dille yönetin.', 'Manage the devices in your home from one place, in plain language.')}</p></div>${cols.map(([title, links]) => `<div class="footer-col"><h2>${title}</h2><ul>${links.map(([label, href]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></div>`).join('')}</div><p class="footer-note">${c.t('Yuva, bir öğrenci tasarım projesidir. Gerçek bir marka veya ürün değildir.', 'Yuva is a student design project. It is not a real brand or product.')}</p></div></footer>`;
 };
 
-module.exports = { icon, button, tile, logo, device, devices, image, cta, header, footer };
+module.exports = { icon, button, tile, logo, device, devices, image, picture, sources, crumbs, faq, cta, header, footer };

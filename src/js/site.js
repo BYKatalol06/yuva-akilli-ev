@@ -1,5 +1,16 @@
 document.documentElement.classList.add('js');
-const $ = (sel, root = document) => root.querySelector(sel), $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+export const $ = (sel, root = document) => root.querySelector(sel), $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+// Sepet: [{ id, color, count }]
+export const readCart = () => { try { return JSON.parse(localStorage.getItem('yuva-cart')) || []; } catch { return []; } };
+export function writeCart(cart) { try { localStorage.setItem('yuva-cart', JSON.stringify(cart)); } catch { } showCount(); }
+function showCount() {
+  const count = readCart().reduce((sum, line) => sum + line.count, 0);
+  $$('.cart-count').forEach(el => { el.textContent = count; el.hidden = !count; });
+  $('.menu-cart').hidden = !count;
+}
+showCount();
+addEventListener('pageshow', showCount);
 
 // Dil düğmesi sayfanın aynı bölümünde kalır: #kurulum ↔ #setup sırayla eşleşir
 const lang = $('.lang');

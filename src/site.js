@@ -1,3 +1,5 @@
+const { products } = require('./products.js'), { guides } = require('./guides.js');
+
 // Sitenin sayfaları ve adresleri. Her sayfanın iki adresi vardır; dil düğmesi buradan eşini bulur.
 const routes = {
   home: ['index.html', 'en/index.html'],
@@ -10,8 +12,13 @@ const routes = {
   about: ['hakkimizda.html', 'en/about.html'],
   privacy: ['gizlilik.html', 'en/privacy.html'],
   cookies: ['cerezler.html', 'en/cookies.html'],
+  guides: ['yazilar.html', 'en/guides.html'],
+  glossary: ['sozluk.html', 'en/glossary.html'],
+  planner: ['oda-tasarla.html', 'en/room-planner.html'],
   notFound: ['404.html', 'en/404.html']
 };
+for (const p of products) routes['product-' + p.key] = [`${p.slug[0]}.html`, `en/${p.slug[1]}.html`];
+for (const g of guides) routes['guide-' + g.key] = [`yazi-${g.key}.html`, `en/guide-${g.slugEn}.html`];
 
 const solutions = [
   { id: ['aydinlatma', 'lighting'], icon: 'bulb', tone: 'amber', name: ['Aydınlatma', 'Lighting'], short: ['Ampul, lamba, şerit', 'Bulbs, lamps, strips'],
