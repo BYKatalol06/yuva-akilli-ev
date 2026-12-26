@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.js",
     "dev": "node tools/serve.js",
+    "check": "node tools/check.js",
     "assets": "node tools/make-fonts.js && node tools/make-images.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": { "node": ">=22" }
 }

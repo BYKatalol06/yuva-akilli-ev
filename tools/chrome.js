@@ -27,7 +27,7 @@ async function openChrome() {
     go: async url => { errors.length = 0; const loaded = new Promise(r => loads.push(r)); await send('Page.navigate', { url }); await loaded; await run('document.fonts.ready.then(()=>1)'); await wait(250); },
     shot: async (file, full = false) => {
       const clip = full ? await run('({x:0,y:0,width:innerWidth,height:document.documentElement.scrollHeight,scale:1})') : undefined;
-      const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: full, clip }); fs.writeFileSync(file, Buffer.from(data, 'base64'));
+      const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!full, clip }); fs.writeFileSync(file, Buffer.from(data, 'base64'));
     },
     close: async () => { try { await send('Browser.close'); } catch { } ws.close(); await wait(600); proc.kill(); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
   };
