@@ -247,16 +247,23 @@ void main(){
 
   class View3D {
     constructor(canvas) {
-      this.canvas = canvas;
-      const want = { antialias: true, alpha: true, premultipliedAlpha: true }, gl = this.gl = canvas.getContext('webgl2', want) || canvas.getContext('webgl', want);
-      this.real = !!gl && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
-      this.ok = !!gl;
+      this.canvas = canvas; this.gl = null; this.begun = false;
       Object.assign(this, { yaw: .65, pitch: .82, dist: 9, day: 1, parts: [], rooms: [], mode: 'room', site: null, env: null, busy: false, fx: 2, targets: {} });
-      if (!gl) return;
+    }
+    // Tarayıcı 3D açabiliyor mu? Başlamadan önce yalnızca desteğe bakılır
+    get ok() { return this.begun ? !!this.gl : typeof WebGLRenderingContext !== 'undefined'; }
+    // 3D motoru ilk çizimde kurulur; yalnızca 2D plana bakan telefon bu yükü taşımaz
+    start() {
+      if (this.begun) return !!this.gl;
+      this.begun = true;
+      const canvas = this.canvas, want = { antialias: true, alpha: true, premultipliedAlpha: true }, gl = this.gl = canvas.getContext('webgl2', want) || canvas.getContext('webgl', want);
+      this.real = !!gl && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+      if (!gl) { if (this.onfail) this.onfail(); return false; }
       this.init();
       if (typeof Assets !== 'undefined') Assets.onload = () => { if (gl.isContextLost()) return; this.surfaces(); if (this.last) this.build(...this.last, true); };
       canvas.addEventListener('webglcontextlost', e => e.preventDefault());
       canvas.addEventListener('webglcontextrestored', () => { this.init(); if (this.last) this.build(...this.last); });
+      return true;
     }
     init() {
       const gl = this.gl, sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); return s; };
@@ -282,7 +289,7 @@ void main(){
     build(rooms, stateOf, sel, mode = 'room', again = false) {
       this.last = [rooms, stateOf, sel, mode];
       Object.assign(this, { rooms, mode, boxes: [], posts: [], lit: [] });
-      if (!this.ok || !rooms.length) return;
+      if (!rooms.length || !this.start()) return;
       const mesh = new Mesh(), glass = new Mesh(), shadows = new Mesh(), parts = this.parts = [];
       const mark = (name, fn, data) => { const from = mesh.count, g = glass.count; fn(); const p = { name, from, n: mesh.count - from, glass: [g, glass.count - g], ...data }; parts.push(p); return p; };
       rooms.forEach((room, ri) => this.addRoom(room, ri, { mesh, glass, shadows, mark, stateOf, sel, parts }));
@@ -470,7 +477,7 @@ void main(){
     }
     draw() { if (!this.queued) { this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(); }); } }
     paint() {
-      const gl = this.gl, cv = this.canvas; if (!this.ok || !this.rooms.length || !cv.clientWidth || gl.isContextLost()) return;
+      const gl = this.gl, cv = this.canvas; if (!gl || !this.rooms.length || !cv.clientWidth || gl.isContextLost()) return;
       const q = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       const { eye, f, r, u, k, a } = this.camera(), n = .1, F = this.env ? 700 : 120, A = 1 / (k * a), B = 1 / k, C = (F + n) / (n - F), D = 2 * F * n / (n - F);

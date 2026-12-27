@@ -90,7 +90,8 @@
   const three = new View3D(uc), shades = on => { if (on != null) { try { localStorage.setItem('yuva-golge', on ? '1' : '0'); } catch (x) {} three.fx = on ? 2 : 0; three.draw(); } $('golge').setAttribute('aria-pressed', three.fx > 0); };
   try { if (localStorage.getItem('yuva-golge') === '0') three.fx = 0; } catch (x) {}
   uc.three = three; // sınamalar 3D görünüme buradan ulaşır
-  if (!three.ok) { $('uc-yok').hidden = false; $('uc-ipucu').parentElement.hidden = true; }
+  three.onfail = () => { $('uc-yok').hidden = false; $('uc-ipucu').parentElement.hidden = true; };
+  if (!three.ok) three.onfail();
 
   const covered = () => { // alttan açılan bölmenin plana bindiği pay
     const s = phone() && sheet && od.querySelector(sheet === 'add' ? '.od-lib' : '.od-props'); if (!s) return { x: 0, y: 0 };

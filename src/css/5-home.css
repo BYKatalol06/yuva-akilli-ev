@@ -23,14 +23,15 @@
   .slide[inert]{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
   .dots{display:flex;align-items:center;gap:0;margin-top:44px;font:500 .875rem/1.5 var(--sans);color:var(--muted)}
   /* Görünen nokta 10 px, dokunma alanı 44 px */
-  .dots button{position:relative;width:20px;height:10px;margin-inline:0}
-  .dots button::after{content:"";position:absolute;inset:0 5px;border-radius:5px;background:var(--line);transition:background-color var(--quick)}
-  .dots button::before{content:"";position:absolute;inset:-17px 0 -17px -24px}
-  .dots button:last-of-type::before{inset:-17px -24px -17px 0}
-  .dots button[aria-current]{width:44px}
+  .dots button{position:relative;width:24px;height:44px;margin-block:-17px}
+  .dots button::after{content:"";position:absolute;inset:17px 5px 17px 9px;border-radius:5px;background:var(--line);transition:background-color var(--quick)}
+  .dots button::before{content:"";position:absolute;inset:0 0 0 -20px}
+  .dots button:last-of-type::before{inset:0 -20px 0 0}
+  .dots button:last-of-type::after{inset:17px 9px 17px 5px}
+  .dots button[aria-current]{width:48px}
   .dots button[aria-current]::after{background:var(--blue)}
-  .dots button:first-child{margin-left:-5px}
-  .dots span{margin-left:13px}
+  .dots button:first-child{margin-left:-9px}
+  .dots span{margin-left:9px}
 }
 @media (min-width:1024px){
   .hero{padding-block:56px}
