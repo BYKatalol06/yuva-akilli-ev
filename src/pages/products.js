@@ -35,7 +35,7 @@ const catalog = c => `<script type="application/json" id="catalog">${JSON.string
 
 const detail = p => ({
   id: 'product-' + p.key, section: 'products', scripts: ['shop.js'],
-  title: [`${p.name[0]} | Yuva`, `${p.name[1]} | Yuva`], description: p.text, product: p,
+  title: (p.title || p.name).map(x => `${x} | Yuva`), description: p.text, product: p,
   body: c => {
     const { t } = c;
     return `${crumbs(c, [t('Ürünler', 'Products'), c.to('products')], [t(...p.name)])}

@@ -1,7 +1,5 @@
 // Rehber yazılar, yazı sayfaları ve sözlük
-const fs = require('fs'), path = require('path');
-const { icon, button, picture, crumbs, guideCard, factList } = require('../components.js'), { guides, byKey, facts } = require('../guides.js');
-const glossary = ['tr', 'en'].map(lang => JSON.parse(fs.readFileSync(path.join(__dirname, `../guides/glossary-${lang}.json`), 'utf8')).sort((a, b) => a[0].localeCompare(b[0], lang)));
+const { icon, button, picture, crumbs, guideCard, factList } = require('../components.js'), { guides, byKey, facts, glossary } = require('../guides.js');
 const LIVE = ['app/dil.js', 'app/calistirici.js', 'app/ev.js', 'app/yazi.js'];
 
 const research = [

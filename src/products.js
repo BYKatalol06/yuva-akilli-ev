@@ -12,7 +12,7 @@ const products = [
   },
   {
     key: 'hub', slug: ['urun-yuva-hub', 'product-yuva-hub'], cat: 'enerji iklim guvenlik aydinlatma', price: 2490, tone: 'blue',
-    name: ['Yuva Hub', 'Yuva Hub'], short: ['Evin merkezi, internetsiz de çalışır.', 'The heart of the home. Works offline too.'],
+    name: ['Yuva Hub', 'Yuva Hub'], title: ['Yuva Hub: akıllı evin merkezi', 'Yuva Hub: the heart of your smart home'], short: ['Evin merkezi, internetsiz de çalışır.', 'The heart of the home. Works offline too.'],
     text: ['Bütün cihazlarınızı tek yerde toplayan küçük kutu. Kurallar evin içinde çalışır, bu yüzden internet kesilse de ışıklar yanar.', 'A small box that brings every device together. Rules run inside your home, so the lights still work when the internet is down.'],
     specs: [[LINK, ['Matter, Thread, Zigbee, Wi-Fi', 'Matter, Thread, Zigbee, Wi-Fi']], [['Cihaz sayısı', 'Devices'], ['En çok 200', 'Up to 200']], [['Güç', 'Power'], ['USB-C, 5 W', 'USB-C, 5 W']], [W, TWO]],
     box: [['Yuva Hub', 'USB-C kablo ve adaptör', 'Ağ kablosu, 1 m', 'Kurulum kartı'], ['Yuva Hub', 'USB-C cable and adapter', 'Network cable, 1 m', 'Setup card']],

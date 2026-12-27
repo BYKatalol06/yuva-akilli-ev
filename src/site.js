@@ -32,6 +32,7 @@ const solutions = [
 ];
 
 module.exports = {
-  url: process.env.SITE_URL || 'http://localhost:4820', // yayında gerçek adres verilir
+  // Yayında gerçek adres: SITE_URL ya da Vercel'in verdiği kalıcı adres
+  url: process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:4820'),
   routes, solutions
 };

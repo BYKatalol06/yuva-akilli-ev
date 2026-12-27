@@ -30,10 +30,15 @@ npm run dev        # http://localhost:4820, dosya değişince yeniden kurar
 npm run build      # siteyi public/ klasörüne kurar
 npm run check      # taşma, dokunma alanı, başlık sırası, bağlantı, menü ve dil denetimi
 npm run check:app  # uygulama ve Oda tasarla: hata, taşma, çevrilmemiş metin
-npm run check:a11y  # yazı kontrastı ve etiketler (açık ve koyu tema)
+npm run check:a11y # yazı kontrastı ve etiketler (açık ve koyu tema)
+npm run check:seo  # başlık, açıklama, dil eşleri, JSON-LD ve site haritası
 ```
 
 Denetimler için `npm run dev` açık olmalı ve bilgisayarda Chrome bulunmalıdır.
+
+## Yayın
+
+Site Vercel'de yayınlanır, ayarları `vercel.json` dosyasındadır. Site haritası, paylaşım görselleri ve dil bağlantıları gerçek adresi `VERCEL_PROJECT_PRODUCTION_URL` değişkeninden alır. Başka bir adres için `SITE_URL` verilir.
 
 ## Klasörler
 
@@ -45,6 +50,7 @@ Denetimler için `npm run dev` açık olmalı ve bilgisayarda Chrome bulunmalıd
 | `src/guides/` | 12 yazı ve sözlük, `tr` ve `en` klasörlerinde |
 | `src/app/` | Uygulama ve Oda tasarla. Ekranlar Türkçe yazılır, `en.js` sözlüğü ile `dil.js` İngilizceye çevirir |
 | `src/site.js` | Sayfa adresleri ve ortak veriler |
+| `src/seo.js` | Arama ve paylaşım bilgileri: `sitemap.xml`, `robots.txt`, `llms.txt`, JSON-LD, Open Graph |
 | `design/` | Tasarımdaki yazı tipleri ve fotoğraflar |
 | `tools/` | Yazı tipi ve görsel küçültme, deneme sunucusu, denetim |
 

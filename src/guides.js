@@ -26,4 +26,7 @@ const facts = [
   ['kiraci', 'Kiracıysanız izni yazılı alın.', 'Ampul, priz ve pilli sensör için duvara dokunmanız gerekmez.', 'If you rent, get permission in writing.', 'Bulbs, plugs and battery sensors need no work on the walls.']
 ];
 
-module.exports = { guides, facts, byKey: Object.fromEntries(guides.map(g => [g.key, g])) };
+// Sözlük: [terim, açıklama, ilgili yazı]
+const glossary = ['tr', 'en'].map(lang => JSON.parse(fs.readFileSync(path.join(__dirname, `guides/glossary-${lang}.json`), 'utf8')).sort((a, b) => a[0].localeCompare(b[0], lang)));
+
+module.exports = { guides, glossary, facts, byKey: Object.fromEntries(guides.map(g => [g.key, g])) };

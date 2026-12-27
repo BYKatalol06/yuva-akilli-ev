@@ -9,7 +9,8 @@
     "check": "node tools/check.js",
     "check:app": "node tools/check-app.js",
     "check:a11y": "node tools/check-a11y.js",
-    "assets": "node tools/make-fonts.js && node tools/make-images.js"
+    "check:seo": "node tools/check-seo.js",
+    "assets": "node tools/make-fonts.js && node tools/make-images.js && node tools/make-share.js"
   },
   "engines": { "node": ">=22" }
 }

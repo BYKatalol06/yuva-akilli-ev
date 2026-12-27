@@ -1,11 +1,9 @@
 // Siteyi kurar: src/pages içindeki her sayfayı Türkçe ve İngilizce olarak public/ klasörüne yazar.
 // Çalıştırma: npm run build
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const site = require('./src/site.js'), { header, footer } = require('./src/components.js');
+const site = require('./src/site.js'), { header, footer } = require('./src/components.js'), seo = require('./src/seo.js');
 const SRC = path.join(__dirname, 'src'), OUT = path.join(__dirname, 'public');
 const LANGS = ['tr', 'en'];
-
-const address = file => site.url + '/' + file.replace(/(^|\/)index\.html$/, '$1');
 
 // Uygulamanın koyu görünümü sayfa çizilmeden önce seçilir ki ekran parlamasın
 const THEME = "(r=>{let t;try{t=localStorage.getItem('yuva-tema')}catch(e){}r.dataset.theme=t||'light'})(document.documentElement)";
@@ -29,10 +27,9 @@ const english = (() => {
 })();
 
 function render(page, i) {
-  const c = context(page, i), title = page.title[i], description = page.description[i], [tr, en] = site.routes[page.id];
+  const c = context(page, i), title = page.title[i], description = page.description[i];
   const preload = ['inter-400', 'spacegrotesk-600'].map(f => `<link rel="preload" href="${c.asset}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
   const scripts = (page.scripts || []).flatMap(s => s === 'app/dil.js' && i ? ['app/en.js', s] : [s]);
-  const seo = page.noindex || page.hidden ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${address(site.routes[page.id][i])}"><link rel="alternate" hreflang="tr" href="${address(tr)}"><link rel="alternate" hreflang="en" href="${address(en)}"><link rel="alternate" hreflang="x-default" href="${address(tr)}">`;
   return `<!doctype html>
 <html lang="${c.lang}">
 <head>
@@ -40,9 +37,9 @@ function render(page, i) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-${seo}
+${seo.head(page, i)}
 <meta name="theme-color" content="#ffffff">
-<link rel="icon" href="${c.asset}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${c.asset}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.asset}apple-touch-icon.png">
 ${preload}
 ${page.tool ? `<link rel="stylesheet" href="${c.asset}app.css">${page.css ? `<link rel="stylesheet" href="${c.asset}${page.css}">` : ''}
 <script>${THEME}</script>` : `<link rel="stylesheet" href="${c.asset}site.css">
@@ -78,5 +75,6 @@ copy('js', ''); copy('static', ''); copy('app'); copy('fonts'); copy('img');
 
 const pages = list(path.join(SRC, 'pages')).flatMap(f => require(f));
 for (const page of pages) LANGS.forEach((_, i) => write(site.routes[page.id][i], render(page, i)));
+write('sitemap.xml', seo.sitemap(pages)); write('robots.txt', seo.robots()); write('llms.txt', seo.llms(pages));
 for (const f of list(OUT)) if (!made.has(f)) fs.rmSync(f, { force: true });
 console.log(`${pages.length} sayfa, ${pages.length * 2} dosya kuruldu`);
