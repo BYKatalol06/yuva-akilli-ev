@@ -29,7 +29,7 @@ async function openChrome() {
       const clip = full ? await run('({x:0,y:0,width:innerWidth,height:document.documentElement.scrollHeight,scale:1})') : undefined;
       const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: !!full, clip }); fs.writeFileSync(file, Buffer.from(data, 'base64'));
     },
-    close: async () => { try { await send('Browser.close'); } catch { } ws.close(); await wait(600); proc.kill(); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
+    close: async () => { try { await send('Browser.close'); } catch { } ws.close(); await wait(600); proc.kill(); try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 }); } catch { /* geçici klasör hâlâ kullanımda; Windows sonra temizler */ } }
   };
 }
 module.exports = { openChrome };

@@ -379,6 +379,7 @@ Dün {} = Yesterday {}
 Şimdi = Now
 {} gün önce = {} days ago
 2 gün önce {} = 2 days ago {}
+3 gün önce {} = 3 days ago {}
 {} dk önce = {} min ago
 {} sa önce = {} h ago
 {} saat önce = {} h ago
