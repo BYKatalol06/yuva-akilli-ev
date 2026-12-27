@@ -78,7 +78,7 @@
 .dark .text-link:hover{color:var(--white)}
 .stage{position:relative;display:block;height:320px;margin:16px calc(-1*var(--gutter)) 0 0}
 .stage-web{position:absolute;left:56px;top:0;width:auto;max-width:none;height:100%;aspect-ratio:792/520;border-radius:18px 0 0;object-position:0 0}
-.stage-phone{position:absolute;left:0;bottom:0;width:150px;padding:8px 8px 0;border:2px solid var(--text);border-bottom:0;border-radius:28px 28px 0 0;background:#000}
+.stage-phone{position:absolute;left:0;bottom:0;width:150px;padding:8px 8px 0;border:2px solid var(--text);border-bottom:0;border-radius:28px 28px 0 0;background:var(--device)}
 .stage-phone img{width:100%;border-radius:20px 20px 0 0}
 @media (min-width:768px){
   .stage{height:auto;margin:24px 0 0 56px}

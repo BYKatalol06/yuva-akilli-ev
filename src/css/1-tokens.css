@@ -31,6 +31,9 @@
   --switch-off:#8a8f88;
   --on-dark:#c9cdd4;     /* Koyu zeminde metin */
   --on-dark-muted:#aeb4be;
+  --device:#000;         /* Telefon çerçevesi */
+  --cream:#f4ebdd;       /* Ürün rengi: krem */
+  --sage:#7e9484;        /* Ürün rengi: adaçayı */
 
   /* Yazı: ağırlık boyut/satır aralığı aile. 1rem = 16px */
   --display:"Space Grotesk",system-ui,sans-serif;

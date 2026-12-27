@@ -112,7 +112,7 @@
 .swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .swatch:has(:checked){border-color:var(--blue)}
 .swatch:has(:focus-visible){outline:var(--focus);outline-offset:3px}
-.swatch-cream{--swatch:#f4ebdd}.swatch-black{--swatch:var(--ink)}.swatch-sage{--swatch:#7e9484}
+.swatch-cream{--swatch:var(--cream)}.swatch-black{--swatch:var(--ink)}.swatch-sage{--swatch:var(--sage)}
 .specs{margin-top:14px;border-top:1px solid var(--disabled)}
 @media (max-width:767.98px){.specs div:last-child{display:none}}
 .specs div{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;border-bottom:1px solid var(--disabled);font-size:.9375rem;line-height:1.467}
