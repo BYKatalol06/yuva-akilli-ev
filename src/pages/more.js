@@ -65,9 +65,14 @@ const plain = (id, title, description, name, lead, sections) => ({
   id, title, description,
   body: c => `${crumbs(c, [c.t(...name)])}<section class="plain wrap"><h1>${c.t(...name)}</h1><p class="lead">${c.t(...lead)}</p>${sections.map(([h, p]) => `<h2>${c.t(...h)}</h2><p>${typeof p === 'function' ? p(c) : c.t(...p)}</p>`).join('')}</section>`
 });
+// Site fotoğrafları (Unsplash lisansı)
+const unsplash = [
+  ['Akşam ışıklı ev', 'House at dusk', 'Brian Babb', 'XbwHrt87mQ0'], ['Modern ev', 'Modern house', 'Arthur Baudry', '4vioYQ9Nn9Y'], ['Köpekli salon', 'Living room with dogs', 'Max Bvp', 'jzV-7FveWkc'],
+  ['Anne ve çocuk', 'Mother and child', 'Vitaly Gariev', 'hXKqWugt0-A'], ['Beyaz lamba', 'White lamp', 'Andy Bob', '-Gem15xQAE4'], ['Yatak odası', 'Bedroom', 'Polina Kuzovkova', 'mq8FusIZ-ac']
+];
 const credits = c => {
   const all = Object.values(require('../../design/photo-credits.json'));
-  return c.t('Yazılardaki fotoğraflar Wikimedia Commons’tan alındı, kırpıldı: ', 'Photos in the guides come from Wikimedia Commons and were cropped: ') + all.map(p => `<a href="${p.page}">${p.title.replace(/ \(Unsplash\)/, '')}</a>, ${p.by} (${p.licUrl ? `<a href="${p.licUrl}">${p.lic}</a>` : p.lic})`).join('; ') + '. ' + c.t('Oda tasarla’daki yüzey ve eşya modelleri Poly Haven’dan (CC0).', 'Surfaces and furniture models in the room planner come from Poly Haven (CC0).');
+  return c.t('Ana sayfa, ürün ve iletişim fotoğrafları Unsplash’ten: ', 'Photos on the home, product and contact pages come from Unsplash: ') + unsplash.map(([tr, en, by, id]) => `<a href="https://unsplash.com/photos/${id}">${c.t(tr, en)}</a>, ${by}`).join('; ') + '. ' + c.t('Yazılardaki fotoğraflar Wikimedia Commons’tan alındı, kırpıldı: ', 'Photos in the guides come from Wikimedia Commons and were cropped: ') + all.map(p => `<a href="${p.page}">${p.title.replace(/ \(Unsplash\)/, '')}</a>, ${p.by} (${p.licUrl ? `<a href="${p.licUrl}">${p.lic}</a>` : p.lic})`).join('; ') + '. ' + c.t('Oda tasarla’daki yüzey ve eşya modelleri Poly Haven’dan (CC0).', 'Surfaces and furniture models in the room planner come from Poly Haven (CC0).');
 };
 const about = plain('about', ['Hakkımızda | Yuva', 'About us | Yuva'], ['Yuva, akıllı evi sade anlatmak için hazırlanmış bir öğrenci tasarım projesidir. Neyi neden yaptığımızı ve kaynakları okuyun.', 'Yuva is a student design project about explaining smart homes simply. Read what we did, why, and the sources.'], ['Hakkımızda', 'About us'],
   ['Yuva, akıllı ev kurmanın karışık görünmesinden doğan bir öğrenci tasarım projesi. Amaç tek: evdeki en aceleci kişi bile ışığı kapatabilsin.', 'Yuva is a student design project born from how confusing smart homes look. It has one aim: even the person in the biggest hurry can turn off the light.'], [
