@@ -72,6 +72,12 @@
     }, () => { $('kutu').textContent = T('Ekran yüklenemedi. Sayfayı yenileyin.'); });
   }
 
+  // Üst çubuktaki tema düğmesi, Ayarlar ekranındaki seçimle hep aynı durumu gösterir
+  const showTheme = () => $('tema').setAttribute('aria-pressed', Yuva.isDark());
+  $('tema').onclick = () => Yuva.setTheme(!Yuva.isDark(), true);
+  new MutationObserver(showTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  showTheme();
+
   addEventListener('hashchange', () => { takeView(); scrollTo(0, 0); render(); });
   $('ekran-sec').addEventListener('change', e => {
     // Oda tasarlama ayrı bir sayfadır; geri dönülünce liste eski ekranı göstersin

@@ -5,6 +5,8 @@ const RELATED = { panel: 'arayuz', odalar: 'nasil-calisir', oda: 'nasil-calisir'
 const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 // Telefonda yazıların yerini simgeler alır, ekran seçme kutusuna yer kalır
 const views = t => `<div class="switch" role="group" aria-label="${t('Görünüm', 'View')}"><button type="button" data-view="web" title="${t('Bilgisayar', 'Desktop')}">${ic('M3 5h18v11H3zM9 20h6M12 16v4')}<span>${t('Bilgisayar', 'Desktop')}</span></button><button type="button" data-view="mobil" title="${t('Telefon', 'Phone')}">${ic('M7 3h10v18H7zM11 18h2')}<span>${t('Telefon', 'Phone')}</span></button></div>`;
+// Oda tasarla'nın gece düğmesi kendi araç çubuğunda; telefonda tema, Profil ve ayarlar ekranından değişir
+const theme = t => `<button type="button" class="theme" id="tema" aria-pressed="false" aria-label="${t('Koyu tema', 'Dark theme')}" title="${t('Koyu tema', 'Dark theme')}">${ic('M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z')}</button>`;
 const bar = (c, middle, view) => `<header class="bar"><a class="brand" href="${c.to('home')}" aria-label="${c.t('Yuva ana sayfa', 'Yuva home page')}"><span>${robot}</span>Yuva</a>${middle}<a class="lang" href="${c.other}" hreflang="${c.t('en', 'tr')}" lang="${c.t('en', 'tr')}" aria-label="${c.t('EN, English version', 'TR, Türkçe sürüm')}">${c.t('EN', 'TR')}</a>${view}</header>`;
 const needsScript = c => `<noscript><p>${c.t('Bu sayfa için tarayıcınızda JavaScript açık olmalı.', 'This page needs JavaScript to be turned on in your browser.')}</p></noscript>`;
 
@@ -14,7 +16,7 @@ const app = {
   description: ['Işıklar, klima, kilitler, enerji ve sahneler. Yuva uygulamasının 19 ekranını örnek bir evde, bilgisayar ya da telefon görünümünde deneyin.', 'Lights, climate, locks, energy and scenes. Try the 19 screens of the Yuva app on a sample home, in desktop or phone view.'],
   body: c => {
     const { t } = c, related = Object.fromEntries(Object.entries(RELATED).map(([k, g]) => [k, [c.to('guide-' + g), t(...byKey[g].text).title]]));
-    return `${bar(c, `<a class="about" id="ilgili" href="${c.to('guide-arayuz')}"></a><a class="design-link" href="${c.to('planner')}">${t('Oda tasarla', 'Room planner')}</a><label class="pick">${t('Ekran', 'Screen')}<select id="ekran-sec"></select></label>`, views(t))}
+    return `${bar(c, `<a class="about" id="ilgili" href="${c.to('guide-arayuz')}"></a><a class="design-link" href="${c.to('planner')}">${t('Oda tasarla', 'Room planner')}</a><label class="pick">${t('Ekran', 'Screen')}<select id="ekran-sec"></select></label>${theme(t)}`, views(t))}
 ${needsScript(c)}
 <main id="sahne"><h1 class="sr">${t('Yuva uygulaması', 'The Yuva app')}</h1><nav id="liste" aria-label="${t('Telefon ekranları', 'Phone screens')}"></nav><div id="kutu"></div></main>
 <script>window.APP = ${JSON.stringify({ planner: c.to('planner'), name: t('Yuva uygulaması', 'Yuva app'), relatedLabel: t('İlgili yazı: ', 'Related guide: '), related })};</script>`;

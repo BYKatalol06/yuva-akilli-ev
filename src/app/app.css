@@ -21,6 +21,9 @@ noscript p{padding:24px}
 .bar .about{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
 .bar .design-link{font-weight:600}
 .bar .lang{display:grid;place-items:center;min-width:44px;height:44px;font:600 .9375rem/1 var(--sans)}
+.theme{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);cursor:pointer}
+.theme:hover,.theme[aria-pressed=true]{background:var(--tint)}
+.theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pick{display:none;align-items:center;gap:8px;font-size:.9375rem}
 .pick select{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font:500 1rem var(--sans)}
 .switch{display:flex;flex:none;padding:3px;border-radius:12px;background:var(--tint)}
@@ -47,7 +50,7 @@ noscript p{padding:24px}
   [data-view=mobil] #kutu{width:100%;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));margin:0;border-radius:0;box-shadow:none}
 }
 @media (max-width:600px){
-  .bar .brand{font-size:0;gap:0}.bar:has(.pick) .design-link{display:none}
+  .bar .brand{font-size:0;gap:0}.bar .theme{display:none}.bar:has(.pick) .design-link{display:none}
   .switch button{display:grid;place-items:center;width:44px;height:44px;padding:0}.switch{padding:2px}
   .switch svg{display:block}.switch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .pick{min-width:0;flex:0 1 auto}.pick select{width:100%;text-overflow:ellipsis}
