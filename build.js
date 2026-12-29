@@ -31,7 +31,7 @@ const toolCss = (c, page) => [text('css/1-tokens.css').replace(/url\(fonts\//g, 
 
 function render(page, i) {
   const c = context(page, i), title = page.title[i], description = page.description[i];
-  const preload = ['inter-400', 'spacegrotesk-600'].map(f => `<link rel="preload" href="${c.asset}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
+  const preload = ['inter-400', 'spacegrotesk-600'].map(f => `<link rel="preload" href="${c.asset}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('') + (page.wide || []).map(f => `<link rel="preload" href="${c.asset}${f}" as="script" media="(min-width: 860px)">`).join('');
   const scripts = (page.scripts || []).flatMap(s => s === 'app/dil.js' && i ? ['app/en.js', s] : [s]);
   return `<!doctype html>
 <html lang="${c.lang}">
