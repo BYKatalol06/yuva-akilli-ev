@@ -104,6 +104,17 @@ const outline = () => [...document.body.querySelectorAll('*')].map(e => e.tagNam
     ok(await run("getComputedStyle(document.body).backgroundColor==='rgb(16, 18, 23)'"), 'koyu temada zemin değişmiyor');
     for (const page of ['urunler.html', 'en/contact.html', 'uygulama.html', 'yazi-protokoller.html']) { await chrome.go(BASE + page); ok(await run(theme) === 'dark #1a1d24', `${page}: koyu tema geçmiyor`); }
     await run("document.querySelector('.theme').click()"); await chrome.go(BASE); ok(await run(theme) === 'light #ffffff', 'açık temaya dönülmüyor');
+    // Uygulamanın üst çubuğundaki tema düğmesi, ayarlardaki seçimle aynı durumu gösterir
+    await chrome.go(BASE + 'uygulama.html'); await run("document.querySelector('#tema').click()"); await wait(200);
+    ok(await run(theme) === 'dark #1a1d24' && await run("document.querySelector('#tema').getAttribute('aria-pressed')") === 'true', 'uygulamadaki tema düğmesi koyuya çevirmiyor');
+    await run("Yuva.setTheme(false,true)"); await wait(100); ok(await run("document.querySelector('#tema').getAttribute('aria-pressed')") === 'false', 'uygulamadaki tema düğmesi seçimi izlemiyor');
+    // Depolama engelliyken de menüler çalışır, koyu temada kâğıda koyu yazı basılır
+    const { identifier } = await chrome.send('Page.addScriptToEvaluateOnNewDocument', { source: "for(const k of ['localStorage','sessionStorage'])Object.defineProperty(window,k,{get(){throw new DOMException('x','SecurityError')}})" });
+    await chrome.go(BASE); await run("document.querySelector('[aria-controls=mega]').click()"); ok(await run("!document.querySelector('#mega').hidden"), 'depolama engelliyken menü açılmıyor');
+    await chrome.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+    await chrome.go(BASE); await run("document.querySelector('.theme').click()"); await chrome.send('Emulation.setEmulatedMedia', { media: 'print' });
+    ok(await run("getComputedStyle(document.body).color") === 'rgb(21, 23, 28)', 'koyu temada yazdırınca yazı açık renk kalıyor');
+    await chrome.send('Emulation.setEmulatedMedia', { media: '' }); await run("document.querySelector('.theme').click()");
     // Telefon: hamburger
     await chrome.size(390, 844, 2, true); await chrome.go(BASE); await run("document.querySelector('.menu-button').click()"); await wait(300);
     ok(await run("!document.querySelector('#mobile-menu').hidden&&document.querySelector('main').inert"), 'hamburger açılmıyor');

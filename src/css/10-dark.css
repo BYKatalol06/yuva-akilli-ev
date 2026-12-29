@@ -1,4 +1,5 @@
-/* Koyu tema: yalnızca renkler değişir. Uygulama ekranlarının kendi koyu paleti app.css'te. */
+/* Koyu tema: yalnızca renkler değişir. Uygulama ekranlarının kendi koyu paleti app.css'te. Kâğıda hep açık tema basılır. */
+@media screen{
 :root[data-theme=dark]{
   color-scheme:dark;
   --link:#8fb0ff;--link-hover:#b9ccff;
@@ -17,3 +18,4 @@
 [data-theme=dark] .phone{box-shadow:0 0 0 9px var(--night-line),var(--shadow)}
 [data-theme=dark] .art-body{stroke:var(--line);stroke-width:1.5}
 [data-theme=dark] .prose pre{border:1px solid var(--hairline)}
+}

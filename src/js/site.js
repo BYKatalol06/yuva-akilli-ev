@@ -34,10 +34,10 @@ addEventListener('pageshow', showCount);
 const lang = $('.lang');
 lang?.addEventListener('click', () => {
   const marks = $$('main [id]'), here = marks.findLast(el => el.getBoundingClientRect().top < innerHeight * .4);
-  sessionStorage.setItem('yuva-lang-spot', here ? marks.indexOf(here) : -1);
+  try { sessionStorage.setItem('yuva-lang-spot', here ? marks.indexOf(here) : -1); } catch { }
 });
-const spot = sessionStorage.getItem('yuva-lang-spot');
-if (spot !== null) { sessionStorage.removeItem('yuva-lang-spot'); $$('main [id]')[spot]?.scrollIntoView({ behavior: 'instant' }); }
+let spot = null; try { spot = sessionStorage.getItem('yuva-lang-spot'); sessionStorage.removeItem('yuva-lang-spot'); } catch { }
+if (spot !== null) $$('main [id]')[spot]?.scrollIntoView({ behavior: 'instant' });
 
 // Cihaz anahtarları
 $$('.switch').forEach(button => button.addEventListener('click', () => {
