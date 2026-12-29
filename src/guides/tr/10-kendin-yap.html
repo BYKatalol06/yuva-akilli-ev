@@ -1,0 +1,68 @@
+{"slug":"kendin-yap","title":"Kendi sensörünüzü yapın","dek":"Küçük bir kart, bir sıcaklık sensörü ve birkaç satır yazı. Lehim ve şebeke elektriği olmadan ilk akıllı cihazınız.","photo":"kart","alt":"Deney tahtasına takılmış küçük bir Wi-Fi kartının yakın çekimi","screen":"Mobile-Climate","screenNote":"Klima ekranı. Yapacağınız sensör böyle bir ekrana oda sıcaklığını verir.",
+"short":["ESP32, içinde Wi-Fi olan ucuz ve küçük bir karttır.","ESPHome ile program yazmaz, ne istediğinizi listelersiniz.","Yalnızca USB ile beslenen projelerle başlayın, 220 volta dokunmayın."],
+"sources":[["ESPHome, Home Assistant ile başlangıç","https://esphome.io/guides/getting_started_hassio/"],["ESPHome, DHT sıcaklık ve nem sensörü","https://esphome.io/components/sensor/dht/"],["ESPHome, kartı USB ile bağlamak","https://esphome.io/guides/physical_device_connection/"],["ESPHome, kapı ve düğme girişleri","https://esphome.io/components/binary_sensor/gpio/"],["ESPHome, şifreli bağlantı","https://esphome.io/components/api/"]]}
+---
+<p>Hazır sensör almak daha kolaydır. Kendiniz yapınca ise cihazın içinde ne olduğunu bilirsiniz, veriniz hiçbir üreticinin sunucusuna gitmez ve bir sonraki fikriniz için mağaza beklemezsiniz.</p>
+
+<h2>İki kelime</h2>
+<dl>
+<dt>ESP32</dt><dd>Bir <strong>mikrodenetleyici</strong>: ekranı ve işletim sistemi olmayan, tek bir işi durmadan yapan minik bilgisayar. Wi-Fi içinde hazır gelir.</dd>
+<dt>ESPHome</dt><dd>Karta ne yapacağını düz bir metin dosyasıyla anlatmanızı sağlayan ücretsiz araç. Dosyayı programa kendisi çevirir ve karta yükler.</dd>
+</dl>
+
+<h2>Gerekenler</h2>
+<ul>
+<li>Bir ESP32 geliştirme kartı</li>
+<li>DHT22 sıcaklık ve nem sensörü. Üç bacaklı modül olanı alın, gereken direnç çoğunda üzerindedir.</li>
+<li>Üç adet ara kablo</li>
+<li><strong>Veri taşıyan</strong> bir USB kablo. Yalnızca şarj eden kablolar işe yaramaz, ilk denemede en çok burada takılınır.</li>
+<li>Çalışan bir <a href="yazi-home-assistant.html">Home Assistant</a></li>
+</ul>
+
+<h2>Bağlantı</h2>
+<table class="stack">
+<thead><tr><th>Sensörde</th><th>Kartta</th><th>Görevi</th></tr></thead>
+<tbody>
+<tr><td><b>+ ya da VCC</b></td><td>3V3</td><td>Besleme</td></tr>
+<tr><td><b>- ya da GND</b></td><td>GND</td><td>Toprak</td></tr>
+<tr><td><b>OUT ya da DATA</b></td><td>GPIO4</td><td>Ölçümü taşıyan hat</td></tr>
+</tbody>
+</table>
+<p>Bacak sırası modülden modüle değişir. Kabloyu sırasına göre değil, üzerindeki yazıya göre takın ve bağlarken USB'yi çıkarın. Dört bacaklı çıplak sensör aldıysanız DATA ile 3V3 arasına yaklaşık 4,7 kΩ direnç koyun.</p>
+
+<h2>Yazılım</h2>
+<ol>
+<li>Home Assistant'ta ESPHome Device Builder uygulamasını kurun.</li>
+<li>Yeni cihaz oluşturun. Sihirbaz kartın türünü ve Wi-Fi bilgilerinizi sorar, bağlantı şifresini kendisi üretir.</li>
+<li>Oluşan dosyanın <strong>en altına</strong> şu satırları ekleyin.</li>
+</ol>
+<pre><code>sensor:
+  - platform: dht
+    model: DHT22
+    pin: GPIO4
+    update_interval: 60s
+    temperature:
+      name: "Salon Sıcaklık"
+    humidity:
+      name: "Salon Nem"</code></pre>
+<p>Satır başındaki boşluklar önemlidir, neyin neye ait olduğunu onlar belirler. Bu biçime <strong>YAML</strong> denir. Boşlukları silerseniz dosya hata verir.</p>
+<ol start="4">
+<li>Yükle düğmesine basın. İlk yükleme USB kabloyla yapılır, sonrakiler Wi-Fi üzerinden gider.</li>
+<li>Home Assistant yeni cihazı birkaç dakika içinde kendisi bulur. Çıkan öneriyi onaylayın.</li>
+</ol>
+
+<h2>Değer gelmiyorsa</h2>
+<ul>
+<li>Model adını kontrol edin. DHT11 ile DHT22 birbirine çok benzer, dosyaya yanlış yazılırsa saçma değerler gelir.</li>
+<li>DATA kablosunun gerçekten GPIO4'te olduğuna bakın.</li>
+<li>Kabloyu kısaltın. Uzun kablo ölçümü bozar.</li>
+<li>Bilgisayar kartı hiç görmüyorsa önce USB kabloyu değiştirin.</li>
+</ul>
+
+<h2>Sıradaki üç fikir</h2>
+<ul>
+<li><strong>Kapı sensörü:</strong> Mıknatıslı bir anahtar ve iki kablo. Kapı açılınca bildirim gelir.</li>
+<li><strong>Saksı nemi:</strong> Toprak kuruyunca "beni sula" diyen bir çiçek.</li>
+<li><strong>Masa düğmesi:</strong> Bastığınızda "Film Modu" sahnesini çalıştıran gerçek bir düğme.</li>
+</ul>
+<p class="note">Prizi ya da lambayı kesen röle projeleri de internette bolca var. Bunlar şebeke elektriğiyle çalışır, hata yangın ya da çarpılma demektir. O işler için sertifikalı hazır ürün kullanın, montajı elektrikçiye bırakın. Yaptığınız cihazı duman ya da gaz dedektörü yerine de koymayın.</p>

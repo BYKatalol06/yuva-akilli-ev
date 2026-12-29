@@ -1,0 +1,11 @@
+/* 404: ortadaki sıfır, içinde ışık yanan bir kapı */
+.not-found{display:grid;justify-items:center;padding-block:56px 72px;text-align:center}
+.not-found .lead{margin-top:14px}
+.not-found .hero-actions{flex-wrap:wrap;justify-content:center}
+.house{display:flex;align-items:flex-end;gap:14px;margin-bottom:36px;padding-inline:20px;border-bottom:4px solid var(--ink)}
+.digit{font:600 clamp(7rem,30vw,13rem)/.7 var(--display);letter-spacing:-.04em}
+.door{position:relative;width:clamp(72px,19vw,132px);aspect-ratio:.62;border-radius:999px 999px 0 0;background:var(--amber-light);box-shadow:inset 0 0 0 4px var(--ink);overflow:hidden}
+.door::before{content:"";position:absolute;inset:4px 4px 0;border-radius:inherit;background:var(--blue);transform-origin:0 50%;transition:transform .5s ease}
+.door i{position:absolute;right:20%;top:56%;width:10px;height:10px;border-radius:50%;background:var(--white);transition:opacity .2s}
+.door:hover::before{transform:perspective(500px) rotateY(-62deg)}
+.door:hover i{opacity:0}

@@ -1,0 +1,49 @@
+/* Form elemanları: normal, hover, focus, hata, seçili */
+.field{display:grid;gap:8px}
+.field label{font:var(--label)}
+.field :is(input:not([type=checkbox]),select,textarea){width:100%;height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:var(--r-control);background:var(--surface);font:400 1rem/1.5 var(--sans);color:var(--ink);transition:border-color var(--quick)}
+.field textarea:not([hidden]){height:112px;padding-block:13px;resize:vertical}
+.field ::placeholder{color:var(--muted);opacity:1}
+.field :is(input,select,textarea):hover{border-color:var(--muted)}
+.field :is(input:not([type=checkbox]),select,textarea):focus{outline:2px solid var(--link);outline-offset:-2px;border-radius:var(--r-control);border-color:var(--link)}
+.field [aria-invalid=true]:not([type=checkbox]){border:2px solid var(--red);padding-inline:15.5px}
+.field [aria-invalid=true]:not([type=checkbox]):focus{outline-color:var(--red)}
+.select{position:relative}
+.field .select select{appearance:none;padding-right:44px}
+.select .icon{position:absolute;right:14px;top:16px;width:20px;height:20px;color:var(--muted);pointer-events:none}
+.error{display:flex;gap:7px;font:500 .875rem/1.5 var(--sans);color:var(--red)}
+.error .icon{width:18px;height:18px;margin-top:1px;stroke-width:2}
+.check{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;cursor:pointer}
+.field .check{font:400 .9375rem/1.533 var(--sans);color:var(--text)}
+.check input{position:absolute;inset:0 auto 0 0;width:44px;height:100%;margin:0;opacity:0;cursor:pointer}
+.check .box{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--switch-off);border-radius:7px;background:var(--surface);color:transparent;transition:background-color var(--quick)}
+.check .box .icon{width:16px;height:16px;stroke-width:2.6}
+.check:hover .box{border-color:var(--link)}
+.check :checked+.box{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.check :focus-visible+.box{outline:var(--focus);outline-offset:3px}
+.check [aria-invalid=true]+.box{border:2px solid var(--red)}
+
+/* Seçim çipi */
+.chip{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:22px;background:var(--surface);color:var(--ink);font:var(--label);transition:background-color var(--quick),border-color var(--quick)}
+.chip:hover{border-color:var(--link);color:var(--link-hover)}
+.chip:focus-visible{border-radius:22px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+
+/* Adet düğmesi */
+.stepper{display:flex;align-items:center;justify-content:space-between;flex:none;width:132px;height:52px;border:1.5px solid var(--line);border-radius:var(--r-control);background:var(--surface)}
+.stepper button{display:grid;place-items:center;width:46px;height:100%;border-radius:12px;font:500 1.375rem/1 var(--sans)}
+.stepper button:hover{color:var(--link)}
+.stepper button:disabled{color:var(--line);cursor:not-allowed}
+.stepper .icon{width:20px;height:20px}
+.stepper output{min-width:1.4em;text-align:center;font:600 1.0625rem/1.41 var(--sans)}
+
+/* Sık sorulanlar */
+.faq details{border-bottom:1px solid var(--hairline)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;font:600 1.0625rem/1.42 var(--sans);cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--link)}
+.faq summary .icon{width:22px;height:22px;color:var(--link);stroke-width:2}
+.faq [open]>summary>.icon:first-of-type,.faq details:not([open])>summary>.icon:last-of-type{display:none}
+.faq p{max-width:600px;margin-top:-12px;padding-bottom:22px;font-size:1rem;line-height:1.5625;color:var(--text)}
+@media (min-width:1024px){.faq summary{font-size:1.1875rem}}
+@media (prefers-reduced-motion:no-preference){.faq [open] p{animation:menu-in .2s ease}}

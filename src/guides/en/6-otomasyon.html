@@ -1,0 +1,41 @@
+{"title":"If, and, then: automations that work","dek":"You do not notice a good automation. A bad one leaves you showering in the dark. Three words are all you need to write the rule well.","alt":"A bedroom lit by warm light in the evening","screenNote":"The automation screen. Choose a trigger, add an action and try it.",
+"short":["A rule has three parts: if (trigger), and (condition), then (action).","Most things people want need only one trigger and one action.","Every rule that turns something on needs one that turns it off."],
+"sources":["Brown University, a summary of the study (CHI 2014)","Ur et al., Practical Trigger-Action Programming in the Smart Home"]}
+---
+<p>Setting up an automation is programming, even if nobody calls it that. Luckily it is very close to everyday language.</p>
+
+<div class="rule">
+<div><b>If</b><span>there is motion in the hallway</span></div>
+<div><b>and</b><span>the sun has set</span></div>
+<div><b>then</b><span>turn on the hallway light at 10%</span></div>
+</div>
+
+<h2>Simple rules are enough</h2>
+<p>Researchers from Brown and Carnegie Mellon universities asked 318 people what they wanted from a smart home. Of the wishes that needed programming, 78% could be built with one trigger and one action. The other 22% needed several triggers or actions combined. People who had never programmed before could build these rules too.</p>
+
+<h2>Eight ready-made ideas</h2>
+<table class="stack">
+<thead><tr><th>If</th><th>And</th><th>Then</th></tr></thead>
+<tbody>
+<tr><td>The sun sets</td><td>someone is home</td><td>turn on the living room light at 60%</td></tr>
+<tr><td>There is motion in the hallway</td><td>it is past midnight</td><td>turn the light on at 10%, off after 2 minutes</td></tr>
+<tr><td>The last person leaves</td><td></td><td>turn off the lights, set the alarm, lower the heating</td></tr>
+<tr><td>Someone gets close to home</td><td>it is below 20°C inside</td><td>set the heating to 22°C</td></tr>
+<tr><td>A window stays open for 5 minutes</td><td>the AC is running</td><td>stop the AC and send a message</td></tr>
+<tr><td>The leak sensor gets wet</td><td></td><td>close the valve and tell everyone</td></tr>
+<tr><td>The washing machine's power drops</td><td></td><td>send "The laundry is done"</td></tr>
+<tr><td>It is 23:00</td><td>the door is unlocked</td><td>remind me, do not lock it by itself</td></tr>
+</tbody>
+</table>
+
+<h2>What to watch for</h2>
+<ul>
+<li><strong>Remember to turn it off.</strong> "Turn on with motion" alone leaves the light on until morning.</li>
+<li><strong>Look for clashes.</strong> If one rule says on at 22:00 and another says off at 22:00, luck decides.</li>
+<li><strong>Respect what people do by hand.</strong> If you dimmed the light, a rule should not brighten it five minutes later.</li>
+<li><strong>Be careful with locks and heaters.</strong> Rules that open a door or start an oven should ask a person first.</li>
+<li><strong>Give them names.</strong> Write "Hallway light at night" instead of "Rule 7". You will thank yourself in six months.</li>
+</ul>
+
+<h2>"Why did the light come on?"</h2>
+<p>This is the question people ask most as automations pile up. That is why our interface has an activity history that shows the cause of every event: which sensor, which rule, what time. Open the <a href="panel.html#etkinlik">Activity</a> screen in the app and click a row.</p>

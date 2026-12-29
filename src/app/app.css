@@ -1,0 +1,55 @@
+/* Uygulama ve Oda tasarla sayfaları. Renkler ve yazı tipleri 1-tokens.css'ten gelir; aşağıdaki kısa adları oda.css kullanır. */
+:root{--bg:var(--white);--mute:var(--muted);--line:var(--hairline);--link:var(--blue);--blue-dk:var(--blue-dark);--tint:var(--blue-light);--peach:var(--amber-light);--peach-ink:var(--amber-ink);--bar:56px;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1115;--ink:#f2f3f5;--mute:#adb3be;--line:#2e333d;--link:#9db4ff;--blue:#2f5be0;--tint:#1a2340;--peach:#3b2516;--peach-ink:#ffe3cd;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:600;line-height:1.15}
+p{margin:0}
+a{color:var(--link)}
+button,a,input,select,label,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+noscript p{padding:24px}
+/* Üst çubuk */
+.bar{position:sticky;top:0;z-index:30;height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar a{color:inherit;text-decoration:none}
+.bar .brand{display:flex;align-items:center;gap:10px;flex:none;min-height:44px;font:600 1.25rem/1 var(--display)}
+.bar .brand span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff}
+.bar .brand svg{width:26px;height:26px}
+.bar :is(.about,.design-link){font-size:.9375rem;line-height:44px;white-space:nowrap}
+.bar :is(.about,.design-link,.lang):hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.bar .about{margin-right:auto;overflow:hidden;text-overflow:ellipsis}
+.bar .design-link{font-weight:600}
+.bar .lang{display:grid;place-items:center;min-width:44px;height:44px;font:600 .9375rem/1 var(--sans)}
+.pick{display:none;align-items:center;gap:8px;font-size:.9375rem}
+.pick select{height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink);font:500 1rem var(--sans)}
+.switch{display:flex;flex:none;padding:3px;border-radius:12px;background:var(--tint)}
+.switch button{height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--ink);font:600 .9375rem var(--sans);cursor:pointer}
+.switch svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.switch [aria-pressed=true]{background:var(--blue);color:#fff}
+/* Ekranın kutusu */
+#kutu{--screen-h:calc(100vh - var(--bar));--top:var(--bar)}
+@supports (height:100dvh){#kutu{--screen-h:calc(100dvh - var(--bar))}}
+[data-view=web] #liste,.bar .design-link.back{display:none}
+[data-view=mobil] #sahne{min-height:calc(100vh - var(--bar));background:var(--tint);display:grid;grid-template-columns:240px minmax(0,1fr);align-items:start}
+[data-view=mobil] #kutu{width:390px;height:min(844px,calc(100vh - var(--bar) - 72px));margin:36px auto;border-radius:36px;overflow:hidden;box-shadow:0 0 0 10px #15171c,var(--shadow)}
+:root[data-theme=dark] [data-view=mobil] #kutu{box-shadow:0 0 0 10px #3a3f48}
+#liste{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));overflow:auto;padding:16px;background:var(--bg);display:grid;align-content:start}
+#liste h2{margin:14px 0 4px;padding-left:12px;font:500 .9375rem/1.4 var(--sans);color:var(--mute)}
+#liste a{padding:7px 12px;border-radius:10px;color:var(--ink);font-weight:500;text-decoration:none}
+#liste a:hover{background:var(--tint)}
+#liste [aria-current]{background:var(--blue);color:#fff}
+@media (max-width:859px),(max-height:500px){
+  .bar{padding:0 12px;gap:6px}.bar .about{display:none}.bar .brand{margin-right:auto}.bar .design-link.back{display:block}
+  .pick{display:flex;gap:0;font-size:0}.pick select{max-width:190px}
+  [data-view=web] .pick{display:none}
+  [data-view=mobil] #sahne{display:block;min-height:0}[data-view=mobil] #liste{display:none}
+  [data-view=mobil] #kutu{width:100%;height:calc(100vh - var(--bar));height:calc(100dvh - var(--bar));margin:0;border-radius:0;box-shadow:none}
+}
+@media (max-width:600px){
+  .bar .brand{font-size:0;gap:0}.bar:has(.pick) .design-link{display:none}
+  .switch button{display:grid;place-items:center;width:44px;height:44px;padding:0}.switch{padding:2px}
+  .switch svg{display:block}.switch span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pick{min-width:0;flex:0 1 auto}.pick select{width:100%;text-overflow:ellipsis}
+}
+@media (pointer:coarse){.switch button{height:44px}#liste a{padding:10px 12px}}

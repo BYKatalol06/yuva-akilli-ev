@@ -1,0 +1,41 @@
+{"slug":"otomasyon","title":"Eğer, ve, o zaman: işe yarayan otomasyonlar","dek":"İyi bir otomasyon fark edilmez. Kötüsü ise sizi karanlıkta duşta bırakır. Kuralı doğru kurmanın yolu üç kelimeden geçiyor.","photo":"yatak","alt":"Akşam sıcak ışıkla aydınlanan bir yatak odası","screen":"Mobile-Automation","screenNote":"Otomasyon ekranı. Bir tetikleyici seçin, eylem ekleyin ve deneyin.",
+"short":["Kural üç parçadır: eğer (tetikleyici), ve (koşul), o zaman (eylem).","İstenen işlerin çoğu tek tetikleyici ve tek eylemle kurulabiliyor.","Her açma kuralının bir de kapatma kuralı olmalı."],
+"sources":[["Brown Üniversitesi, araştırmanın özeti (CHI 2014)","https://blog.cs.brown.edu/2014/04/29/michael-littman-chi2014-programming-smart-home/"],["Ur ve arkadaşları, Practical Trigger-Action Programming in the Smart Home","https://doi.org/10.1145/2556288.2557420"]]}
+---
+<p>Otomasyon kurmak program yazmaktır, yalnızca adı öyle konmaz. Neyse ki günlük dile çok yakındır.</p>
+
+<div class="rule">
+<div><b>Eğer</b><span>koridorda hareket olursa</span></div>
+<div><b>ve</b><span>güneş battıysa</span></div>
+<div><b>o zaman</b><span>koridor ışığını %10 aç</span></div>
+</div>
+
+<h2>Sade kurallar yetiyor</h2>
+<p>Brown ve Carnegie Mellon üniversitelerinden araştırmacılar 318 kişiye akıllı bir evden ne istediklerini sordu. Program gerektiren isteklerin %78'i tek tetikleyici ve tek eylemle kurulabiliyordu. Kalan %22 için birkaç tetikleyici ya da eylemi birleştirmek gerekti. Daha önce hiç program yazmamış katılımcılar da bu kuralları kurabildi.</p>
+
+<h2>Sekiz hazır fikir</h2>
+<table class="stack">
+<thead><tr><th>Eğer</th><th>Ve</th><th>O zaman</th></tr></thead>
+<tbody>
+<tr><td>Gün batarsa</td><td>evde biri varsa</td><td>salon ışığını %60 aç</td></tr>
+<tr><td>Koridorda hareket olursa</td><td>gece yarısından sonraysa</td><td>ışığı %10 aç, 2 dakika sonra kapat</td></tr>
+<tr><td>Son kişi evden çıkarsa</td><td></td><td>ışıkları kapat, alarmı kur, sıcaklığı düşür</td></tr>
+<tr><td>Biri eve yaklaşırsa</td><td>içerisi 20°C altındaysa</td><td>ısıtmayı 22°C yap</td></tr>
+<tr><td>Pencere 5 dakika açık kalırsa</td><td>klima çalışıyorsa</td><td>klimayı durdur, haber ver</td></tr>
+<tr><td>Su sensörü ıslanırsa</td><td></td><td>vanayı kapat, herkese bildir</td></tr>
+<tr><td>Çamaşır makinesinin gücü düşerse</td><td></td><td>"Çamaşır bitti" bildirimi gönder</td></tr>
+<tr><td>Saat 23.00 olursa</td><td>kapı kilitli değilse</td><td>hatırlat, kendiliğinden kilitleme</td></tr>
+</tbody>
+</table>
+
+<h2>Kurarken dikkat edilecekler</h2>
+<ul>
+<li><strong>Kapatmayı unutmayın.</strong> "Hareket olunca aç" kuralı tek başına, ışığı sabaha kadar açık bırakır.</li>
+<li><strong>Çakışmaları arayın.</strong> Biri 22'de aç, diğeri 22'de kapat diyorsa sonucu şans belirler.</li>
+<li><strong>Elle yapılanı ezmeyin.</strong> Işığı siz kıstıysanız kural beş dakika sonra yeniden açmamalı.</li>
+<li><strong>Kilit ve ısıtıcıda temkinli olun.</strong> Kapıyı açan, fırını çalıştıran kuralları insan onayına bağlayın.</li>
+<li><strong>Ad verin.</strong> "Kural 7" yerine "Gece koridor ışığı" yazın. Altı ay sonra kendinize teşekkür edersiniz.</li>
+</ul>
+
+<h2>"Işık neden yandı?"</h2>
+<p>Otomasyon sayısı arttıkça en çok sorulan soru budur. Bu yüzden tasarladığımız arayüzde her olayın nedenini gösteren bir etkinlik geçmişi var: hangi sensör, hangi kural, saat kaçta. Panelde <a href="panel.html#etkinlik">Etkinlik</a> ekranını açıp bir satıra tıklayın.</p>

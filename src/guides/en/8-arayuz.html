@@ -1,0 +1,34 @@
+{"title":"What makes a good smart home screen?","dek":"It should suit the person in the biggest hurry, not the most technical one. These are the principles behind the panel and phone screens on this site.","alt":"A man sitting in an armchair by a lamp, reading","screenNote":"The home screen. The most common jobs are one tap away.",
+"short":["Turning off a light should take one tap.","Waiting, errors and offline devices should be easy to see.","Risky actions such as unlocking a door should ask first."],
+"sources":["W3C, WCAG 2.2: minimum target size","W3C, WCAG 2.2: text contrast"]}
+---
+<p>Children, grandmothers and sleepy people at midnight all use a smart home app. The question to ask of a screen is not "how many features fit?" but "can you use it in the dark, with one hand?"</p>
+
+<h2>The most common job, closest to hand</h2>
+<p>People mostly open the app to turn off a light. So the home screen starts with scenes and favourite devices. If you want details, tap the card. If you do not, flip the switch and leave.</p>
+
+<h2>Home, room, device</h2>
+<p>People think of their home as rooms, not as a list of devices. Writing "Bedroom, Bedside Lamp" instead of "Zigbee bulb 3" makes both the screen and voice commands easier. The <a href="panel.html#odalar">Rooms</a> screen follows this order.</p>
+
+<h2>Do not hide the wait</h2>
+<p>A real device answers sometimes in half a second, sometimes in five. If the button jumps to "on" and the lamp stays dark, people stop trusting the app. Our design has a state in between: "Turning on…". If a device does not answer, you see a faded card and the words "No connection".</p>
+
+<h2>One extra step for risky actions</h2>
+<p>Turning off a light by accident does not matter. Unlocking a door by accident does. The interface asks for a second tap before it unlocks. For everything else it offers "Undo" instead of a question, because people who see pop-ups all the time start to tap without reading.</p>
+
+<h2>Colour is not enough by itself</h2>
+<p>You can tell a device is on from its text and the position of its switch, not only from its colour. The accessibility standard WCAG 2.2 asks for a contrast of at least 4.5 to 1 for normal text, and for touch areas of at least 24 pixels. We aimed for about 44 pixels for buttons on the phone.</p>
+
+<h2>It will be used at night too</h2>
+<p>A dark theme is not decoration here. A bright white screen in bed wakes you more than the light you just turned off. Open <a href="panel.html#ayarlar">Settings</a> in the app and choose the dark theme.</p>
+
+<h2>Phone for speed, web for space</h2>
+<table class="stack">
+<thead><tr><th></th><th>Phone</th><th>Web panel</th></tr></thead>
+<tbody>
+<tr><td><b>Purpose</b></td><td>Quick control</td><td>Editing and overview</td></tr>
+<tr><td><b>Home screen</b></td><td>Scenes, six favourites</td><td>Summary boxes, rooms, recent events</td></tr>
+<tr><td><b>Best at</b></td><td>Lights, locks, alerts</td><td>Building automations, energy charts, people</td></tr>
+</tbody>
+</table>
+<p>Both run the same home. <a href="panel.html">Open the panel</a>, turn off a light, then switch to the phone view. You will see it is off there too.</p>
