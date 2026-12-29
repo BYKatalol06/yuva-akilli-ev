@@ -26,7 +26,8 @@ ${needsScript(c)}
 const tool = (act, name, d, cls = '', more = '') => `<button type="button" class="od-b icon late${cls}" data-act="${act}" aria-label="${name}" title="${name}"${more}>${ic(d)}</button>`;
 const planner = {
   id: 'planner', tool: true, translate: true, css: 'app/oda/oda.css', attrs: 'class="design" data-view="web"',
-  scripts: ['app/dil.js', 'app/calistirici.js', 'app/ev.js', ...['esyalar', 'model', 'ev-plani', 'hazir-evler', 'cihaz', 'plan', 'gercek', 'gorunum3b', 'cevre', 'foto-olcu', 'foto', 'ekran'].map(f => `app/oda/${f}.js`)],
+  wide: ['app/oda/gercek.js', 'app/oda/gorunum3b.js'], // 3D motoru: geniş ekranda hemen, telefonda sayfadan sonra iner (ekran.js, load3D)
+  scripts: ['app/dil.js', 'app/calistirici.js', 'app/ev.js', ...['esyalar', 'model', 'ev-plani', 'hazir-evler', 'cihaz', 'plan', 'cevre', 'ekran'].map(f => `app/oda/${f}.js`)],
   title: ['Oda tasarla: evinizi 2D ve 3D çizin | Yuva', 'Room planner: draw your home in 2D and 3D | Yuva'],
   description: ['Hazır bir plan seçin ya da odanızı duvar boylarıyla çizin. Kapı, pencere, eşya ve akıllı cihaz yerleştirin, sonucu 3D görün.', 'Pick a ready plan or draw your room by its wall lengths. Place doors, windows, furniture and smart devices, then see it in 3D.'],
   body: c => `${bar(c, `<a class="about" href="${c.to('app')}">${c.t('Yuva uygulaması', 'The Yuva app')}</a><a class="design-link back" href="${c.to('app')}">${c.t('Uygulama', 'App')}</a>`, views(c.t))}

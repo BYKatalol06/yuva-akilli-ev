@@ -87,7 +87,19 @@
   const canEdit3D = () => !phone();
   const v = { z: 1, x: 0, y: 0, auto: true };
   const box = () => ({ w: plan.clientWidth, h: plan.clientHeight });
-  const three = new View3D(uc), shades = on => { if (on != null) { try { localStorage.setItem('yuva-golge', on ? '1' : '0'); } catch (x) {} three.fx = on ? 2 : 0; three.draw(); } $('golge').setAttribute('aria-pressed', three.fx > 0); };
+  // 3D motoru (gercek.js, gorunum3b.js) sayfadan sonra iner: telefon 2D planla açılır, ilk görüntü onu beklemez. İnene kadar yerini bu boş görünüm tutar
+  const ROOT = document.currentScript.src.replace(/[^/]*$/, ''), none = () => null, hollow = { yaw: .65, pitch: .82, day: 1, fx: 2, site: null, busy: false, held: false, rooms: [], env: null, ok: typeof WebGLRenderingContext !== 'undefined', build: () => load3D(), draw: none, fit: none, orbit: none, zoom: none, pick: none, ground: none, project: none };
+  let three = hollow, coming = false;
+  const bring = f => new Promise((yes, no) => { const s = document.createElement('script'); s.src = ROOT + f + '.js'; s.async = false; s.onload = yes; s.onerror = no; document.head.append(s); });
+  function load3D() {
+    if (coming || !hollow.ok) return; coming = true;
+    Promise.all([typeof Assets === 'undefined' && bring('gercek'), typeof View3D === 'undefined' && bring('gorunum3b')]).then(() => {
+      const { yaw, pitch, day, fx, onpaint, onfail } = hollow; three = uc.three = Object.assign(new View3D(uc), { yaw, pitch, day, fx, onpaint, onfail });
+      $('uc-yok').hidden = true; $('uc-ipucu').parentElement.hidden = false; if (show !== '2d') { build3D(); three.fit(); }
+    }, () => { coming = false; if (show !== '2d') hollow.onfail(); });
+  }
+  addEventListener('load', () => setTimeout(() => { load3D(); loadTracer().catch(none); }, 1200)); // önce plan çizilsin; 3D düğmesine daha erken basılırsa hemen iner
+  const shades = on => { if (on != null) { try { localStorage.setItem('yuva-golge', on ? '1' : '0'); } catch (x) {} three.fx = on ? 2 : 0; three.draw(); } $('golge').setAttribute('aria-pressed', three.fx > 0); };
   try { if (localStorage.getItem('yuva-golge') === '0') three.fx = 0; } catch (x) {}
   uc.three = three; // sınamalar 3D görünüme buradan ulaşır
   three.onfail = () => { $('uc-yok').hidden = false; $('uc-ipucu').parentElement.hidden = true; };
@@ -543,8 +555,13 @@ ${r.home ? `<p class="od-note">Bu oda paneldeki ${esc(ROOMN[r.home] || r.name)} 
     el.addEventListener('wheel', e => { e.preventDefault(); const p = local(e, el); h.pinch(p, Math.exp(-Math.max(-80, Math.min(80, e.deltaY)) * .0035), 0, 0); }, { passive: false });
   }
   const zoomAt = (p, k) => { const z = Math.max(.06, Math.min(5, v.z * k)), f = z / v.z; v.x = p.x - (p.x - v.x) * f; v.y = p.y - (p.y - v.y) * f; v.z = z; v.auto = false; };
-  const tracer = Tracer.mount({ gestures, finish: useTraced });
-  $('foto').tracer = tracer; // sınamalar buradan ulaşır
+  // Kat planı fotoğrafı penceresi de sonradan iner; düğmesine erken basılırsa inince açılır
+  let tracing = null, tracer = { open: false, show: () => loadTracer().then(() => tracer.open || tracer.show(), () => tell('Pencere açılamadı. Bağlantınızı kontrol edip yeniden deneyin.')), free() { try { localStorage.removeItem('yuva-foto'); } catch (e) {} } };
+  function loadTracer() {
+    return tracing = tracing || Promise.all([typeof Trace === 'undefined' && bring('foto-olcu'), typeof Tracer === 'undefined' && bring('foto')]).then(() => {
+      tracer = $('foto').tracer = Tracer.mount({ gestures, finish: useTraced }); // sınamalar buradan ulaşır
+    }).catch(e => { tracing = null; throw e; });
+  }
   let g2 = null, hit2 = null;
   gestures(plan, {
     down(p, e) {

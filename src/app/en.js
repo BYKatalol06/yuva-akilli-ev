@@ -968,6 +968,7 @@ Gölgeler = Shadows
 Sığdır = Fit to view
 Odanın 2D planı. Seçili parçayı ok tuşlarıyla taşıyın, R ile çevirin, Delete ile kaldırın. = 2D plan of the room. Move the selected item with the arrow keys, turn it with R, remove it with Delete.
 Dışarıdan bak = View from outside
+Pencere açılamadı. Bağlantınızı kontrol edip yeniden deneyin. = The window could not open. Check your connection and try again.
 Bu tarayıcıda 3D görünüm açılamadı. 2D planla devam edebilirsiniz. = The 3D view could not open in this browser. You can carry on with the 2D plan.
 Noktayı geri al = Undo point
 Bitir = Finish
