@@ -13,6 +13,7 @@ Yuva bir öğrenci tasarım projesidir, gerçek bir marka veya ürün değildir.
 - **Rehber:** kaynaklı 12 yazı ve 39 terimlik sözlük. Her yazının yanında konuyla ilgili çalışan bir uygulama ekranı durur
 - **Yuva uygulaması:** örnek bir evi yöneten 19 ekran, bilgisayar ve telefon görünümü
 - **Oda tasarla:** odayı 2D çizip 3D gezme aracı
+- **Açık ve koyu tema:** üst menüdeki düğmeyle değişir. Seçim tarayıcıda durur, uygulama ekranlarında da geçerlidir
 
 ## Teknolojiler
 
@@ -45,6 +46,7 @@ Site Vercel'de yayınlanır, ayarları `vercel.json` dosyasındadır. Site harit
 | Yer | İçinde ne var |
 |---|---|
 | `src/css/1-tokens.css` | Stil rehberi: renk, yazı, boşluk ve köşe değerleri |
+| `src/css/10-dark.css` | Koyu temanın renkleri |
 | `src/components.js` | Bir kez yazılıp her sayfada kullanılan parçalar: menü, sayfa altı, buton, kart |
 | `src/pages/` | Sayfalar. Her metnin Türkçesi ve İngilizcesi yan yana durur |
 | `src/guides/` | 12 yazı ve sözlük, `tr` ve `en` klasörlerinde |
@@ -56,4 +58,4 @@ Site Vercel'de yayınlanır, ayarları `vercel.json` dosyasındadır. Site harit
 
 ## Görsel kaynakları
 
-Yazılardaki fotoğraflar Wikimedia Commons'tan alındı. Adları, çekenleri ve lisansları `design/photo-credits.json` dosyasında ve sitedeki Hakkımızda sayfasında. Oda tasarla'daki yüzey ve eşya modelleri Poly Haven'dan (CC0).
+Ana sayfa, ürün ve iletişim fotoğrafları Unsplash'ten, çekenleri Hakkımızda sayfasında yazıyor. Yazılardaki fotoğraflar Wikimedia Commons'tan alındı. Adları, çekenleri ve lisansları `design/photo-credits.json` dosyasında ve sitedeki Hakkımızda sayfasında. Oda tasarla'daki yüzey ve eşya modelleri Poly Haven'dan (CC0).
