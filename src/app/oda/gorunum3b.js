@@ -248,7 +248,7 @@ void main(){
   class View3D {
     constructor(canvas) {
       this.canvas = canvas; this.gl = null; this.begun = false;
-      Object.assign(this, { yaw: .65, pitch: .82, dist: 9, day: 1, parts: [], rooms: [], mode: 'room', site: null, env: null, busy: false, fx: 2, targets: {} });
+      Object.assign(this, { yaw: .65, pitch: .82, dist: 9, day: 1, parts: [], rooms: [], mode: 'room', site: null, env: null, busy: false, fx: 2, targets: {}, target: [0, 0, 0], warm: null, lean: false, moved: -1e9 });
     }
     // Tarayıcı 3D açabiliyor mu? Başlamadan önce yalnızca desteğe bakılır
     get ok() { return this.begun ? !!this.gl : typeof WebGLRenderingContext !== 'undefined'; }
@@ -266,23 +266,39 @@ void main(){
       return true;
     }
     init() {
-      const gl = this.gl, sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(s)); return s; };
+      const gl = this.gl, sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
       // WebGL 2 varsa aynı kod yeni yazıma çevrilir; fotoğraflı yüzeyler orada çalışır
       const v2 = this.real, V3 = '#version 300 es\n#define T3\n', turn = (q, frag, def) => { if (def) q = '#define MODEL\n' + q; if (!v2) return q; q = q.replace(/texture2D/g, 'texture').replace(/varying/g, frag ? 'in' : 'out').replace(/attribute/g, 'in').replace(/gl_FragColor/g, 'outC'); return V3 + (frag ? 'precision highp float;precision highp sampler2DArray;out vec4 outC;\n' : '') + q; };
-      const program = (vs, fs, names, def) => {
-        const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, turn(vs, false, def))); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, turn(fs, true, def))); ['p', 'n', def ? 'g' : 'c', def ? 'none' : 'm', 'uv'].forEach((k, i) => gl.bindAttribLocation(pr, i, k)); gl.linkProgram(pr);
-        const u = {}; for (const k of names) u[k] = gl.getUniformLocation(pr, k); return { pr, u };
+      const all = [], program = (vs, fs, names, def) => {
+        const pr = gl.createProgram(), pair = [sh(gl.VERTEX_SHADER, turn(vs, false, def)), sh(gl.FRAGMENT_SHADER, turn(fs, true, def))]; pair.forEach(s => gl.attachShader(pr, s)); ['p', 'n', def ? 'g' : 'c', def ? 'none' : 'm', 'uv'].forEach((k, i) => gl.bindAttribLocation(pr, i, k)); gl.linkProgram(pr);
+        const q = { pr, u: {}, names, pair }; all.push(q); return q;
       };
       const names = ['vp', 'L', 'LC', 'day', 'eye', 'rt', 'mv', 'sc', 'of', 'ns', 'WL', 'WN', 'WS', 'S', 'sunk', 'amb', 'sm', 'st', 'sh', 'ao', 'res', 'td', 'tn', 'MA', 'MB', 'MC', 'mt', 'm0', 'm1', 't0', 't1', 'mg', 'em', 'gy', 'shut'];
       this.main = program(VS, FS, names); this.shape = program(VS, FS, names, true);
       this.depth = program(DVS, DFS, ['vp', 'rt', 'mv', 'sc', 'of', 'lin']);
       this.occlude = program(QVS, AFS, ['t', 'px', 'pr']); this.blur = program(QVS, BFS, ['t', 'px']);
       this.buf = gl.createBuffer(); this.full = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.full); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), gl.STATIC_DRAW);
-      this.targets = {}; this.stale = true; this.cache = new Map(); this.gpu = {}; this.laid = {}; this.td = this.tn = null; this.bound = null; this.MA = new Float32Array(160).fill(0); this.MB = new Float32Array(160); this.MC = new Float32Array(40);
+      this.targets = {}; this.stale = true; this.laying = this.warm = this.env = null; this.cache = new Map(); this.gpu = {}; this.laid = {}; this.td = this.tn = null; this.bound = null; this.MA = new Float32Array(160).fill(0); this.MB = new Float32Array(160); this.MC = new Float32Array(40);
       if (typeof Assets !== 'undefined') for (const m in Assets.SURFACES) this.MA.set([-1, 1, Assets.SURFACES[m][2], 0], m * 4); for (let i = 0; i < 40; i++) if (!this.MA[i * 4]) this.MA[i * 4] = -1;
       this.surfaces();
       this.white = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.white); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
       gl.enable(gl.DEPTH_TEST); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      this.prepare(all);
+    }
+    // Çizim programlarını ekran kartı arka planda derler; sayfa beklemez, ilk çizim derleme bitince yapılır
+    prepare(all) {
+      const gl = this.gl, ext = gl.getExtension('KHR_parallel_shader_compile'), run = this.run = (this.run || 0) + 1, began = performance.now(); this.ready = false;
+      const finish = () => {
+        for (const q of all) { if (!gl.getProgramParameter(q.pr, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(q.pair.map(s => gl.getShaderInfoLog(s)).join('') || gl.getProgramInfoLog(q.pr)); for (const k of q.names) q.u[k] = gl.getUniformLocation(q.pr, k); }
+        this.ready = true;
+      };
+      if (!ext) return finish();
+      const check = () => {
+        if (this.run !== run || gl.isContextLost()) return;
+        if (performance.now() - began < 8000 && !all.every(q => gl.getProgramParameter(q.pr, ext.COMPLETION_STATUS_KHR))) return requestAnimationFrame(check);
+        finish(); this.draw();
+      };
+      requestAnimationFrame(check);
     }
 
     // Odalardan yüzeyleri üret. stateOf(şey) -> {on, lv}; sel seçili parça ya da null
@@ -290,9 +306,9 @@ void main(){
       this.last = [rooms, stateOf, sel, mode];
       Object.assign(this, { rooms, mode, boxes: [], posts: [], lit: [] });
       if (!rooms.length || !this.start()) return;
-      const mesh = new Mesh(), glass = new Mesh(), shadows = new Mesh(), parts = this.parts = [];
-      const mark = (name, fn, data) => { const from = mesh.count, g = glass.count; fn(); const p = { name, from, n: mesh.count - from, glass: [g, glass.count - g], ...data }; parts.push(p); return p; };
-      rooms.forEach((room, ri) => this.addRoom(room, ri, { mesh, glass, shadows, mark, stateOf, sel, parts }));
+      if (this.warm !== 'done') return this.warmUp();
+      const tray = this.tray(), { mesh, glass, shadows } = tray, parts = this.parts = tray.parts;
+      rooms.forEach((room, ri) => this.addRoom(room, ri, { ...tray, stateOf, sel }));
       this.surround(parts);
       const base = mesh.count;
       this.shadowRange = [base, shadows.count]; this.glassAt = base + shadows.count;
@@ -303,6 +319,20 @@ void main(){
       const b = this.around(rooms); if (!again) this.target = [b.cx / 100, mode === 'house' ? .3 : rooms[0].height / 100 * .28, b.cy / 100]; this.size = Math.hypot(b.w, b.h) / 100;
       if (this.closed) { const q = this.env.view; if (!again) this.target = q.target; this.size = q.size; }
       this.draw();
+    }
+    tray() {
+      const mesh = new Mesh(), glass = new Mesh(), shadows = new Mesh(), parts = [];
+      return { mesh, glass, shadows, parts, mark: (name, fn, data) => { const from = mesh.count, g = glass.count; fn(); const p = { name, from, n: mesh.count - from, glass: [g, glass.count - g], ...data }; parts.push(p); return p; } };
+    }
+    // İlk açılış: eşyalar ve çevre her karede bir oda olacak biçimde önceden üretilip saklanır, sayfa donmaz. Sonunda ev tek seferde kurulur
+    warmUp() {
+      if (this.warm) return; const run = this.warm = {}; let i = 0;
+      const step = () => {
+        if (this.warm !== run) return; const [rooms, stateOf, sel, mode] = this.last;
+        if (i <= rooms.length) { if (i < rooms.length) this.addRoom(rooms[i], i, { ...this.tray(), stateOf, sel }); else this.surround([]); i++; return requestAnimationFrame(step); }
+        this.warm = 'done'; this.build(rooms, stateOf, sel, mode); if (!this.held) this.fit();
+      };
+      requestAnimationFrame(step);
     }
     // Güneş en çok pencereye vuran yönden gelir; gölge haritasının matrisi bütün evi kaplar
     sunFor(rooms) {
@@ -432,17 +462,28 @@ void main(){
       gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, m.tx); gl.texImage2D(gl.TEXTURE_2D, 0, this.real ? gl.SRGB8_ALPHA8 : gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src.pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.activeTexture(gl.TEXTURE0);
       return this.gpu[id] = m;
     }
-    // Yüklenen yüzey fotoğraflarını tek bir katmanlı dokuya yerleştir
+    // Yüklenen yüzey fotoğraflarını tek bir katmanlı dokuya yerleştir. Her karede bir fotoğraf: hepsi birden sayfayı dondurur
     surfaces() {
-      const gl = this.gl; if (!this.real || typeof Assets === 'undefined') return;
+      const gl = this.gl; if (!this.real || typeof Assets === 'undefined' || this.laying) return;
       const fresh = Assets.LAYERS.filter(id => Assets.get(id) && !this.laid[id]); if (!fresh.length) return;
       const small = Math.min(screen.width, screen.height) < 700, sizes = [small ? 512 : 1024, 512], ext = gl.getExtension('EXT_texture_filter_anisotropic');
+      const T = gl.TEXTURE_2D_ARRAY, jobs = [], laying = this.laying = {};
       ['td', 'tn'].forEach((name, i) => {
-        const n = sizes[i], T = gl.TEXTURE_2D_ARRAY; gl.activeTexture(gl.TEXTURE2 + i);
-        if (!this[name]) { this[name] = gl.createTexture(); gl.bindTexture(T, this[name]); gl.texStorage3D(T, Math.log2(n) + 1, i ? gl.RGBA8 : gl.SRGB8_ALPHA8, n, n, Assets.LAYERS.length); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (ext) gl.texParameterf(T, ext.TEXTURE_MAX_ANISOTROPY_EXT, small ? 4 : 8); }
-        gl.bindTexture(T, this[name]); for (const id of fresh) gl.texSubImage3D(T, 0, 0, 0, Assets.LAYERS.indexOf(id), n, n, 1, gl.RGBA, gl.UNSIGNED_BYTE, Assets.paint(Assets.get(id)[i ? 'nor' : 'pic'], n, n)); gl.generateMipmap(T);
+        const n = sizes[i], bind = fn => () => { gl.activeTexture(gl.TEXTURE2 + i); gl.bindTexture(T, this[name]); fn(); gl.activeTexture(gl.TEXTURE0); };
+        if (!this[name]) { this[name] = gl.createTexture(); bind(() => { gl.texStorage3D(T, Math.log2(n) + 1, i ? gl.RGBA8 : gl.SRGB8_ALPHA8, n, n, Assets.LAYERS.length); gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (ext) gl.texParameterf(T, ext.TEXTURE_MAX_ANISOTROPY_EXT, small ? 4 : 8); })(); }
+        for (const id of fresh) jobs.push(bind(() => gl.texSubImage3D(T, 0, 0, 0, Assets.LAYERS.indexOf(id), n, n, 1, gl.RGBA, gl.UNSIGNED_BYTE, Assets.paint(Assets.get(id)[i ? 'nor' : 'pic'], n, n))));
+        jobs.push(bind(() => gl.generateMipmap(T)));
       });
-      gl.activeTexture(gl.TEXTURE0); fresh.forEach(id => { this.laid[id] = true; });
+      const step = () => {
+        if (this.laying !== laying || gl.isContextLost()) return;
+        if (jobs.length) { jobs.shift()(); return requestAnimationFrame(step); }
+        this.laying = null; this.lay(fresh); this.surfaces(); this.draw();
+      };
+      requestAnimationFrame(step);
+    }
+    // Yerleşen fotoğrafları kullanıma aç
+    lay(fresh) {
+      fresh.forEach(id => { this.laid[id] = true; });
       for (const m in Assets.SURFACES) { const [id, size, shine, bump, hue, power] = Assets.SURFACES[m]; if (id && this.laid[id]) { this.MA.set([Assets.LAYERS.indexOf(id), 1 / size, shine, bump], m * 4); this.MB.set([...Assets.get(id).mean, hue], m * 4); this.MC[m] = power; } }
     }
     // Ağaç tepesi: iç içe birkaç yaprak kümesi. Her yaprak küçük bir dörtgen, yönü kümenin dışına bakar ki ışık yumuşak dağılsın
@@ -477,8 +518,8 @@ void main(){
     }
     draw() { if (!this.queued) { this.queued = true; requestAnimationFrame(() => { this.queued = false; this.paint(); }); } }
     paint() {
-      const gl = this.gl, cv = this.canvas; if (!gl || !this.rooms.length || !cv.clientWidth || gl.isContextLost()) return;
-      const q = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q);
+      const gl = this.gl, cv = this.canvas; if (!gl || !this.ready || this.warm !== 'done' || !this.rooms.length || !cv.clientWidth || gl.isContextLost()) return;
+      const full = Math.min(window.devicePixelRatio || 1, 2), q = this.lean && performance.now() - this.moved < 200 ? full > 1 ? 1 : full * .7 : full, w = Math.round(cv.clientWidth * q), h = Math.round(cv.clientHeight * q);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       const { eye, f, r, u, k, a } = this.camera(), n = .1, F = this.env ? 700 : 120, A = 1 / (k * a), B = 1 / k, C = (F + n) / (n - F), D = 2 * F * n / (n - F);
       const t = [-dot(r, eye), -dot(u, eye), dot(f, eye)];
@@ -509,8 +550,8 @@ void main(){
       this.bind({}); if (this.shadowRange[1]) gl.drawArrays(gl.TRIANGLES, ...this.shadowRange);
       for (const p of panes) { this.bind(p); if (p.pose) this.pose(...p.pose); gl.drawArrays(gl.TRIANGLES, (p.buf ? 0 : this.glassAt) + p.glass[0], p.glass[1]); if (p.pose) this.pose(); }
       gl.depthMask(true);
-      // Her üçüncü çizimde süre ölçülür: ekran kartı iki kez zorlanırsa gölge ayrıntısı bir basamak iner
-      if (this.fx && (this.count = (this.count || 0) + 1) % 3 === 0 && this.count <= 12) { const px = new Uint8Array(4), t = performance.now(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (performance.now() - t + (t - began) > 45 && (this.slow = (this.slow || 0) + 1) > 1) { this.fx--; this.slow = 0; this.draw(); } }
+      // Her üçüncü çizimde süre ölçülür: ekran kartı iki kez zorlanırsa gölge ayrıntısı bir basamak iner, dönerken de daha az piksel çizilir
+      if ((this.fx || !this.lean) && (this.count = (this.count || 0) + 1) % 3 === 0 && this.count <= 12) { const px = new Uint8Array(4), t = performance.now(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); if (performance.now() - t + (t - began) > 45 && (this.slow = (this.slow || 0) + 1) > 1) { if (this.fx) this.fx--; this.lean = true; this.slow = 0; this.draw(); } }
       if (this.onpaint) this.onpaint();
     }
     part(p) { if (!p.n) return; const gl = this.gl; this.bind(p); if (p.pose) this.pose(...p.pose); if (p.model) gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, 0); else gl.drawArrays(gl.TRIANGLES, p.from, p.n); if (p.pose) this.pose(); }
@@ -560,8 +601,10 @@ void main(){
       gl.uniform4fv(this.u.WL, WL); gl.uniform3fv(this.u.WN, WN); gl.uniform3fv(this.u.WS, WS); gl.uniform1f(this.u.sunk, this.sunk); gl.uniform1f(this.u.amb, out ? .8 : this.amb);
       gl.uniform1f(this.u.day, this.day * l.sun); gl.uniform4fv(this.u.L, L); gl.uniform3fv(this.u.LC, LC);
     }
-    orbit(dx, dy) { this.yaw -= dx * .0075; this.pitch = Math.max(.12, Math.min(1.5, this.pitch + dy * .006)); this.draw(); }
-    zoom(k) { this.held = true; const s = this.size || 7; this.dist = Math.max(s * .35, Math.min(s * 4 + 3, this.dist * k)); this.draw(); }
+    // Zayıf ekran kartında (lean) görüntü dönerken seyrek, durunca yeniden tam çözünürlükte çizilir
+    moving() { this.moved = performance.now(); if (!this.lean) return; clearTimeout(this.rest); this.rest = setTimeout(() => this.draw(), 220); }
+    orbit(dx, dy) { this.moving(); this.yaw -= dx * .0075; this.pitch = Math.max(.12, Math.min(1.5, this.pitch + dy * .006)); this.draw(); }
+    zoom(k) { this.moving(); this.held = true; const s = this.size || 7; this.dist = Math.max(s * .35, Math.min(s * 4 + 3, this.dist * k)); this.draw(); }
 
     // --- Ekran noktasından odaya ---
     ray(px, py) {

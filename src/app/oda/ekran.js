@@ -186,7 +186,7 @@
     fit(); three.fit && show !== '2d' && refresh();
   }
   function syncOutside() { if (!S.site) outside = false; const b = $('disari'); b.hidden = !(house && S.site && three.ok); b.textContent = outside ? 'İçini göster' : 'Dışarıdan bak'; }
-  function setOutside(on) { outside = on && !!S.site; layout(); requestAnimationFrame(() => { if (!three.ok) return; build3D(); three.pitch = outside ? S.site.type === 'flat' ? .3 : .42 : .82; three.yaw = outside ? three.env.view.yaw + (S.site.type === 'flat' ? 1.1 : .55) : .65; three.fit(); }); }
+  function setOutside(on) { outside = on && !!S.site; layout(); requestAnimationFrame(() => { if (!three.ok) return; build3D(); if (outside && !three.env) return setTimeout(() => outside && setOutside(true), 60); three.pitch = outside ? S.site.type === 'flat' ? .3 : .42 : .82; three.yaw = outside ? three.env.view.yaw + (S.site.type === 'flat' ? 1.1 : .55) : .65; three.fit(); }); }
   function setSite(change) { edit(() => { const s = change && Around.clean({ ...S.site, ...change }); if (s) S.site = s; else delete S.site; }); syncOutside(); if (outside) setOutside(true); else if (change === null || change.type) fit3D(); }
   function setShow(s) { show = s; sheet = null; layout(); refresh(true); requestAnimationFrame(() => three.ok && show !== '2d' && (build3D(), three.fit())); }
   function select(s, open) {
