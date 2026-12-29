@@ -4,7 +4,7 @@ Akıllı ev web sitesi. Grafik Animasyon 1 dersinin finalinde Photoshop ile haz�
 
 Yuva bir öğrenci tasarım projesidir, gerçek bir marka veya ürün değildir.
 
-**Canlı adres:** yayına alınınca eklenecek
+**Canlı adres:** https://yuva-akilli-ev-one.vercel.app
 
 ## Neler var
 
