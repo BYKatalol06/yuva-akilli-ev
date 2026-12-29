@@ -26,6 +26,9 @@ const english = (() => {
   return html => html.replace(/(<(?:script|style)[\s\S]*?<\/(?:script|style)>)|(<[^>]+>)|([^<]+)/g, (m, code, tag, text) => code || (tag ? tag.replace(/(aria-label|title|placeholder)="([^"]+)"/g, (x, n, v) => `${n}="${T(v)}"`) : T(text)));
 })();
 
+// Uygulama ve Oda tasarla'nın stilleri sayfanın içine yazılır: ilk görüntü ayrı bir dosyayı beklemez
+const toolCss = (c, page) => [text('css/1-tokens.css').replace(/url\(fonts\//g, `url(${c.asset}fonts/`), text('app/app.css'), ...(page.css ? [text(page.css)] : [])].join('\n');
+
 function render(page, i) {
   const c = context(page, i), title = page.title[i], description = page.description[i];
   const preload = ['inter-400', 'spacegrotesk-600'].map(f => `<link rel="preload" href="${c.asset}fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('');
@@ -42,7 +45,7 @@ ${seo.head(page, i)}
 <script>${THEME}</script>
 <link rel="icon" href="${c.asset}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.asset}apple-touch-icon.png">
 ${preload}
-${page.tool ? `<link rel="stylesheet" href="${c.asset}app.css">${page.css ? `<link rel="stylesheet" href="${c.asset}${page.css}">` : ''}` : `<link rel="stylesheet" href="${c.asset}site.css">
+${page.tool ? `<style>\n${toolCss(c, page)}</style>` : `<link rel="stylesheet" href="${c.asset}site.css">
 <script src="${c.asset}site.js" type="module"></script>`}${scripts.map(s => `
 <script src="${c.asset}${s}" ${s.startsWith('app/') ? 'defer' : 'type="module"'}></script>`).join('')}
 </head>
@@ -70,7 +73,6 @@ const text = file => fs.readFileSync(path.join(SRC, file), 'utf8');
 const copy = (from, to = from) => { for (const f of list(path.join(SRC, from))) write(path.join(to, path.relative(path.join(SRC, from), f)), fs.readFileSync(f)); };
 
 write('site.css', list(path.join(SRC, 'css')).map(f => fs.readFileSync(f, 'utf8')).join('\n'));
-write('app.css', text('css/1-tokens.css') + '\n' + text('app/app.css'));
 copy('js', ''); copy('static', ''); copy('app'); copy('fonts'); copy('img');
 
 const pages = list(path.join(SRC, 'pages')).flatMap(f => require(f));
