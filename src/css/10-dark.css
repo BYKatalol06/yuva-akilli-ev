@@ -1,0 +1,19 @@
+/* Koyu tema: yalnızca renkler değişir. Uygulama ekranlarının kendi koyu paleti app.css'te. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --link:#8fb0ff;--link-hover:#b9ccff;
+  --blue-light:#1d2a4d;
+  --amber-dark:#f2a65e;--amber-light:#3a2a18;--amber-ink:#ffdcb3;
+  --green:#6fcf97;--green-light:#173323;
+  --red:#ff9d90;
+  --ink:#f2f3f5;--text:#cdd1d8;--muted:#a6adb9;
+  --line:#4a5160;--hairline:#2c313b;
+  --ground:#101217;--surface:#1a1d24;--night:#08090c;
+  --gray-light:#282c35;--disabled:#333946;--disabled-text:#a0a7b3;--switch-off:#767e8c;
+  --shadow:0 14px 34px rgba(0,0,0,.55);
+}
+/* Zeminle aynı koyulukta kalan kutular bir ton açılır */
+[data-theme=dark] .toast{background:var(--disabled)}
+[data-theme=dark] .phone{box-shadow:0 0 0 9px var(--night-line),var(--shadow)}
+[data-theme=dark] .art-body{stroke:var(--line);stroke-width:1.5}
+[data-theme=dark] .prose pre{border:1px solid var(--hairline)}

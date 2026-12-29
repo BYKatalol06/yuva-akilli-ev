@@ -96,6 +96,14 @@ const outline = () => [...document.body.querySelectorAll('*')].map(e => e.tagNam
     // Dil düğmesi aynı bölümde kalır
     await run("document.querySelector('#kurulum').scrollIntoView({behavior:'instant'})"); await wait(200); await run("document.querySelector('.lang').click()"); await wait(1200);
     ok(await run("document.documentElement.lang==='en'&&Math.abs(document.querySelector('#setup').getBoundingClientRect().top)<200"), 'dil değişince yer kayboluyor');
+    // Koyu tema: düğme çevirir, seçim sonraki sayfada ve uygulamada da geçerlidir
+    const theme = "document.documentElement.dataset.theme+' '+document.querySelector('meta[name=theme-color]').content", pressed = "document.querySelector('.theme').getAttribute('aria-pressed')";
+    await chrome.go(BASE); ok(await run(theme) === 'light #ffffff' && await run(pressed) === 'false', 'site açık temayla açılmıyor');
+    await mouse('mousePressed', await box('.theme')); await mouse('mouseReleased', await box('.theme')); await wait(150);
+    ok(await run(theme) === 'dark #1a1d24' && await run(pressed) === 'true', 'tema düğmesi koyuya çevirmiyor');
+    ok(await run("getComputedStyle(document.body).backgroundColor==='rgb(16, 18, 23)'"), 'koyu temada zemin değişmiyor');
+    for (const page of ['urunler.html', 'en/contact.html', 'uygulama.html', 'yazi-protokoller.html']) { await chrome.go(BASE + page); ok(await run(theme) === 'dark #1a1d24', `${page}: koyu tema geçmiyor`); }
+    await run("document.querySelector('.theme').click()"); await chrome.go(BASE); ok(await run(theme) === 'light #ffffff', 'açık temaya dönülmüyor');
     // Telefon: hamburger
     await chrome.size(390, 844, 2, true); await chrome.go(BASE); await run("document.querySelector('.menu-button').click()"); await wait(300);
     ok(await run("!document.querySelector('#mobile-menu').hidden&&document.querySelector('main').inert"), 'hamburger açılmıyor');

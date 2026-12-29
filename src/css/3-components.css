@@ -3,12 +3,12 @@
 .btn:hover{background:var(--blue-dark)}
 .btn:active{transform:scale(.98)}
 .btn:focus-visible{outline-offset:3px;border-radius:var(--r-control)}
-.btn.secondary{background:var(--white);border-color:var(--line);color:var(--ink)}
-.btn.secondary:hover{background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark)}
+.btn.secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn.secondary:hover{background:var(--blue-light);border-color:var(--link);color:var(--link-hover)}
 .btn:disabled,.btn[aria-disabled=true]{background:var(--disabled);border-color:transparent;color:var(--disabled-text);cursor:not-allowed;transform:none}
 .btn.secondary:disabled{background:var(--ground);border-color:var(--disabled)}
-.text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font:var(--button)}
-.text-link:hover{color:var(--blue-dark);text-decoration:underline;text-underline-offset:4px}
+.text-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--link);font:var(--button)}
+.text-link:hover{color:var(--link-hover);text-decoration:underline;text-underline-offset:4px}
 .text-link .icon{width:18px;height:18px;stroke-width:2;transition:transform var(--quick)}
 .text-link:hover .icon{transform:translateX(3px)}
 
@@ -21,11 +21,11 @@
 .tile{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--tile-bg);color:var(--tile-ink)}
 .tile .icon{width:23px;height:23px}
 .tone-amber{--tile-bg:var(--amber-light);--tile-ink:var(--amber-dark)}
-.tone-blue{--tile-bg:var(--blue-light);--tile-ink:var(--blue)}
+.tone-blue{--tile-bg:var(--blue-light);--tile-ink:var(--link)}
 .tone-green{--tile-bg:var(--green-light);--tile-ink:var(--green)}
 .tone-gray{--tile-bg:var(--gray-light);--tile-ink:var(--text)}
 
-.card{background:var(--white);border:1px solid var(--hairline);border-radius:var(--r-card)}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card)}
 
 /* Cihaz kartı ve anahtarı */
 .device{display:flex;align-items:center;gap:12px;width:268px;height:80px;padding:0 16px;border-radius:18px}

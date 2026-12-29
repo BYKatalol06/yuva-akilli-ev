@@ -1,9 +1,14 @@
 /* Üst menü */
-.site-header{position:sticky;top:0;z-index:10;height:var(--header);background:var(--white);border-bottom:1px solid var(--hairline)}
+.site-header{position:sticky;top:0;z-index:10;height:var(--header);background:var(--surface);border-bottom:1px solid var(--hairline)}
 .site-header>.wrap{position:relative;display:flex;align-items:center;justify-content:space-between;height:100%}
 .header-end{position:relative;display:flex;align-items:center;gap:8px}
 .lang{display:grid;place-items:center;min-width:48px;height:48px;border-radius:var(--r-control);font:600 .9375rem/1.5 var(--sans);color:var(--ink)}
-.lang:hover{background:var(--ground);color:var(--blue)}
+.header-tools{display:flex;align-items:center}
+.theme{display:grid;place-items:center;width:44px;height:48px;border-radius:var(--r-control)}
+.theme .icon{width:22px;height:22px}
+.theme .icon:last-child,[data-theme=dark] .theme .icon:first-child{display:none}
+[data-theme=dark] .theme .icon:last-child{display:block}
+:is(.lang,.theme):hover{background:var(--ground);color:var(--link)}
 .menu-button{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-control);background:var(--ground)}
 .menu-button .icon{stroke-width:2}
 .menu-button .close,.menu-button[aria-expanded=true] .open{display:none}
@@ -11,11 +16,11 @@
 .main-nav,.header-end .cart,.header-end .btn{display:none}
 
 /* Mobil menü: üst çubuğun altını kaplar */
-.mobile-menu{position:fixed;inset:var(--header) 0 0;z-index:9;display:flex;flex-direction:column;overflow-y:auto;padding:14px var(--gutter) 32px;background:var(--white)}
+.mobile-menu{position:fixed;inset:var(--header) 0 0;z-index:9;display:flex;flex-direction:column;overflow-y:auto;padding:14px var(--gutter) 32px;background:var(--surface)}
 .mobile-menu li>a{display:flex;align-items:center;gap:16px;height:66px;border-bottom:1px solid var(--hairline);font:600 1.3125rem/1.334 var(--display)}
 .mobile-menu li .icon{color:var(--text)}
 .mobile-menu li .icon:last-child{width:20px;height:20px;margin-left:auto;color:var(--muted);stroke-width:2}
-.mobile-menu [aria-current],.mobile-menu [aria-current] .icon:first-child{color:var(--blue)}
+.mobile-menu [aria-current],.mobile-menu [aria-current] .icon:first-child{color:var(--link)}
 .menu-foot{display:grid;gap:18px;margin-top:auto;padding-top:28px;justify-items:center}
 .app-box{width:100%;padding:20px;border-radius:var(--r-card);background:var(--ground)}
 .app-box strong{display:block;font:600 1.0625rem/1.41 var(--sans)}
@@ -23,7 +28,7 @@
 .app-box .entries{display:grid;margin:10px -8px 0}
 .app-box .entries a{padding:8px;border-radius:var(--r-control)}
 .app-box .entries .tile{width:44px;height:44px}
-.app-box summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:6px;border-top:1px solid var(--hairline);font:var(--button);color:var(--blue);cursor:pointer;list-style:none}
+.app-box summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:6px;border-top:1px solid var(--hairline);font:var(--button);color:var(--link);cursor:pointer;list-style:none}
 .app-box summary::-webkit-details-marker{display:none}
 .app-box summary .icon{width:20px;height:20px;transition:transform var(--quick)}
 .app-box [open]>summary .icon{transform:rotate(180deg)}
@@ -39,18 +44,20 @@
   .header-end .btn{display:inline-flex}
   .header-end .cart{display:flex;align-items:center;gap:7px;min-height:44px;font:500 1rem/1.5 var(--sans)}
   .cart .icon{width:22px;height:22px}
-  /* Tasarımda dil düğmesi yok: menünün yerini bozmaması için akış dışında durur */
-  .lang{position:absolute;right:calc(100% + 12px)}
+  /* Tasarımda tema ve dil düğmesi yok: menünün yerini bozmamaları için akış dışında dururlar */
+  .header-tools{position:absolute;right:calc(100% + 8px)}
+  .theme,.lang{width:40px;min-width:40px}
   .main-nav{display:block}
   .main-nav>ul{display:flex;gap:clamp(18px,2.5vw,36px)}
   .main-nav>ul>li>:is(a,button){display:flex;align-items:center;gap:5px;min-height:44px;font:500 1rem/1.5 var(--sans)}
-  .main-nav>ul>li>:is(a,button):hover,.cart:hover{color:var(--blue)}
-  .main-nav [aria-current]{color:var(--blue)!important;font-weight:600!important}
+  .main-nav>ul>li>:is(a,button):hover,.cart:hover{color:var(--link)}
+  .main-nav [aria-current]{color:var(--link)!important;font-weight:600!important}
   .main-nav button .icon{width:16px;height:16px;color:var(--muted);stroke-width:2;transition:transform var(--quick)}
   .main-nav button[aria-expanded=true] .icon{transform:rotate(180deg)}
 }
 /* Dar bilgisayar ekranında altı başlık ile dil düğmesi yan yana sığsın */
-@media (min-width:1024px) and (max-width:1199px){.main-nav>ul{gap:14px}.main-nav>ul>li>:is(a,button){font-size:.9375rem}.header-end{gap:14px}.header-end .btn{padding-inline:20px}.lang{right:calc(100% + 4px);min-width:44px}}
+@media (min-width:1024px) and (max-width:1199px){.main-nav>ul{gap:14px}.main-nav>ul>li>:is(a,button){font-size:.9375rem}.header-end{gap:14px}.header-end .btn{padding-inline:20px}.header-tools{right:calc(100% + 2px)}.theme,.lang{width:34px;min-width:34px}}
+@media (min-width:1024px) and (max-width:1099px){.main-nav>ul{gap:10px}.header-end .btn{min-width:150px;padding-inline:12px}}
 /* Çözümler açılır menüsü */
 .mega{position:absolute;left:clamp(120px,23.3%,280px);top:calc(100% + 8px);width:640px;max-width:calc(100vw - 180px);padding:14px;display:grid;grid-template-columns:1fr 1fr;border-radius:22px;border-color:var(--line);box-shadow:var(--shadow)}
 .mega::before{content:"";position:absolute;inset:-34px 0 auto;height:34px;z-index:-1}
@@ -82,7 +89,7 @@
 .footer-col h2{font:var(--label);letter-spacing:0;padding-bottom:6px}
 .footer-col a{display:flex;align-items:center;min-height:44px;font:400 .9375rem/1.467 var(--sans);color:var(--on-dark)}
 .footer-col a:hover{color:var(--white);text-decoration:underline;text-underline-offset:4px}
-.footer-note{margin-top:32px;padding-top:22px;border-top:1px solid var(--text);font:var(--small);color:var(--on-dark-muted)}
+.footer-note{margin-top:32px;padding-top:22px;border-top:1px solid var(--night-line);font:var(--small);color:var(--on-dark-muted)}
 @media (min-width:768px){.site-footer .grid{grid-template-columns:repeat(4,1fr)}}
 @media (min-width:1024px){
   .site-footer{padding:64px 0 40px}

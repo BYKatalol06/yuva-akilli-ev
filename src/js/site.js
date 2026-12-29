@@ -1,6 +1,24 @@
 document.documentElement.classList.add('js');
 export const $ = (sel, root = document) => root.querySelector(sel), $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// Koyu tema: seçim uygulama ekranlarıyla ortak durur (yuva-tema). Sayfa açılırken rengi head içindeki kısa betik seçer.
+const root = document.documentElement, themeButton = $('.theme'), themeMeta = $('meta[name=theme-color]');
+function showTheme() {
+  const dark = root.dataset.theme === 'dark';
+  themeButton.setAttribute('aria-pressed', dark);
+  themeMeta.content = dark ? themeMeta.dataset.dark : themeMeta.dataset.light;
+}
+function readTheme() { try { root.dataset.theme = localStorage.getItem('yuva-tema') || 'light'; } catch { } showTheme(); }
+themeButton.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('yuva-tema', root.dataset.theme); } catch { }
+  showTheme();
+});
+showTheme();
+// Geri tuşuyla dönülen ya da başka sekmede açık duran sayfa da son seçimi alır
+addEventListener('pageshow', e => { if (e.persisted) readTheme(); });
+addEventListener('storage', e => { if (e.key === 'yuva-tema') readTheme(); });
+
 // Sepet: [{ id, color, count }]
 export const readCart = () => { try { return JSON.parse(localStorage.getItem('yuva-cart')) || []; } catch { return []; } };
 export function writeCart(cart) { try { localStorage.setItem('yuva-cart', JSON.stringify(cart)); } catch { } showCount(); }

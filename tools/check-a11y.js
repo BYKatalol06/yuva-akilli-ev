@@ -1,6 +1,6 @@
 // Erişilebilirlik denetimi: yazı kontrastı, adsız düğme ve bağlantı, boşa giden etiket. Önce: npm run dev   Sonra: npm run check:a11y
-// Site sayfaları açık temada, uygulama ekranları açık ve koyu temada, bilgisayar ve telefonda denenir.
-const [, , part] = process.argv, PARTS = 5;
+// Site sayfaları ve uygulama ekranları açık ve koyu temada, bilgisayar ve telefonda denenir.
+const [, , part] = process.argv, PARTS = 6;
 if (part === undefined) {
   const { spawn } = require('child_process');
   Promise.all([...Array(PARTS).keys()].map(i => new Promise(r => spawn(process.execPath, [__filename, i], { stdio: 'inherit' }).on('exit', r)))).then(codes => process.exit(codes.some(Boolean) ? 1 : 0));
@@ -10,7 +10,7 @@ const fs = require('fs'), path = require('path'), { openChrome } = require('./ch
 const BASE = process.env.BASE || 'http://localhost:4820/';
 const slugs = fs.readFileSync(path.join(__dirname, '../src/app/panel.js'), 'utf8').match(/\['[a-z-]+', 'Mobile-/g).map(x => x.split("'")[1]);
 const jobs = [];
-for (const [id, files] of Object.entries(site.routes)) for (const f of files) for (const w of [1440, 390]) if (id !== 'app') jobs.push({ url: f, w });
+for (const [id, files] of Object.entries(site.routes)) for (const f of files) for (const w of [1440, 390]) for (const theme of ['light', 'dark']) if (!['app', 'planner'].includes(id) || theme === 'light' && id !== 'app') jobs.push({ url: f, w, theme });
 for (const slug of slugs) for (const theme of ['light', 'dark']) for (const [view, w] of [['bilgisayar', 1440], ['telefon', 390]]) jobs.push({ url: `uygulama.html#${view}/${slug}`, w, theme });
 jobs.push({ url: 'oda-tasarla.html', w: 1440, theme: 'dark' }, { url: 'oda-tasarla.html', w: 390, theme: 'dark' });
 

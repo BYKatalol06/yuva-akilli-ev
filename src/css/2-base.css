@@ -22,8 +22,8 @@ h3,.h3{font:var(--h3)}
 /* Masaüstünde 12 kolon: 1200 px genişlik, 24 px ara. Mobilde tek kolon. */
 .wrap{width:min(1200px,100% - 2*var(--gutter));margin-inline:auto}
 .section{padding-block:var(--section)}
-.white{background:var(--white)}
-.dark{background:var(--ink);color:var(--white)}
+.white{background:var(--surface)}
+.dark{background:var(--night);color:var(--white)}
 .dark .lead{color:var(--on-dark)}
 .grid{display:grid;gap:var(--gap)}
 @media (min-width:1024px){.grid{grid-template-columns:repeat(12,minmax(0,1fr))}}

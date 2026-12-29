@@ -11,6 +11,8 @@
   --blue-dark:#1b3fb0;   /* Koyu mavi: hover */
   --blue-light:#e8eeff;  /* Açık mavi: zemin vurgusu */
   --blue-on-dark:#8fb0ff;/* Koyu zeminde mavi */
+  --link:var(--blue);    /* Bağlantı, ikon, seçili kenar */
+  --link-hover:var(--blue-dark);
   --amber:#d9822b;       /* İkincil kehribar */
   --amber-dark:#b45309;  /* Aydınlatma ikonu */
   --amber-light:#fff1df;
@@ -21,10 +23,14 @@
   --line:#c4c8c0;        /* Form kenarı */
   --hairline:#e3e5e0;    /* Kart kenarı, ayraç */
   --ground:#f3f4f1;      /* Sayfa zemini */
-  --white:#fff;
+  --white:#fff;          /* Renkli zeminde yazı, anahtarın topu */
+  --surface:#fff;        /* Kart, menü, form alanı */
+  --night:#15171c;       /* İki temada da koyu kalan şerit ve kutular */
+  --night-line:#3d424c;
   --green:#1d7a45;       /* Başarı */
   --green-light:#e4f4ea;
   --red:#b42318;         /* Hata */
+  --red-fill:#b42318;    /* Kırmızı zemin */
   --gray-light:#f0f1ee;
   --disabled:#daddd6;
   --disabled-text:#6a706a;
@@ -53,7 +59,7 @@
   --gutter:24px;--gap:24px;--section:64px;--header:64px;
 
   --shadow:0 14px 34px rgba(21,23,28,.22);
-  --focus:3px solid var(--blue);
+  --focus:3px solid var(--link);
   --quick:.18s ease;
 }
 @media (min-width:768px){:root{--section:88px;--h1:600 3rem/1.08 var(--display);--h2:600 2.25rem/1.15 var(--display)}}

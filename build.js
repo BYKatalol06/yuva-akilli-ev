@@ -5,7 +5,7 @@ const site = require('./src/site.js'), { header, footer } = require('./src/compo
 const SRC = path.join(__dirname, 'src'), OUT = path.join(__dirname, 'public');
 const LANGS = ['tr', 'en'];
 
-// Uygulamanın koyu görünümü sayfa çizilmeden önce seçilir ki ekran parlamasın
+// Koyu görünüm sayfa çizilmeden önce seçilir ki ekran parlamasın
 const THEME = "(r=>{let t;try{t=localStorage.getItem('yuva-tema')}catch(e){}r.dataset.theme=t||'light'})(document.documentElement)";
 
 function context(page, i) {
@@ -38,11 +38,11 @@ function render(page, i) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 ${seo.head(page, i)}
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" data-light="#ffffff" data-dark="#1a1d24">
+<script>${THEME}</script>
 <link rel="icon" href="${c.asset}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${c.asset}apple-touch-icon.png">
 ${preload}
-${page.tool ? `<link rel="stylesheet" href="${c.asset}app.css">${page.css ? `<link rel="stylesheet" href="${c.asset}${page.css}">` : ''}
-<script>${THEME}</script>` : `<link rel="stylesheet" href="${c.asset}site.css">
+${page.tool ? `<link rel="stylesheet" href="${c.asset}app.css">${page.css ? `<link rel="stylesheet" href="${c.asset}${page.css}">` : ''}` : `<link rel="stylesheet" href="${c.asset}site.css">
 <script src="${c.asset}site.js" type="module"></script>`}${scripts.map(s => `
 <script src="${c.asset}${s}" ${s.startsWith('app/') ? 'defer' : 'type="module"'}></script>`).join('')}
 </head>
